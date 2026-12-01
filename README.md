@@ -147,9 +147,9 @@ Rel-15 through Rel-20, the published TS/TR set. The index stays current as 3GPP 
 **Is this an official 3GPP or ETSI product?**
 No. 3GPP Scout is independent. It is not affiliated with, endorsed by, or a partner of 3GPP or ETSI.
 
-## Pricing
+## Accounts
 
-The free Explorer tier includes 300 MCP/API requests per UTC calendar month, no card needed. Founding Engineer is $8/month for 5,000. Hosted chat at [app.3gppscout.com](https://app.3gppscout.com) uses separate prepaid credits.
+A free Scout account works with every tool, and no card is needed. Requests are counted per account; limits and plans are described at https://3gppscout.com/plans/.
 
 Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 

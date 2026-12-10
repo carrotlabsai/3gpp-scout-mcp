@@ -114,11 +114,11 @@ Setup prompt for agents: [api.3gppscout.com/agent-setup/prompt.md](https://api.3
 
 ## MCP tools
 
-The live server lists 20 tools to every Scout account: 17 read only, and 3 that change the topics you follow. The two Trends tools need a paid Scout plan or pay as you go. Names are the exact strings your client sees.
+The live server lists 21 tools to every Scout account: 18 read only, and 3 that change the topics you follow. The two Trends tools need a paid Scout plan or pay as you go. Names are the exact strings your client sees.
 
 | Group | Tools |
 |---|---|
-| Specifications | `lookup_reference` (cause codes, timers, IEs, messages and defined terms), `search_specs`, `read_clause`, `clause_history` (which releases changed a clause), `get_procedure` (a whole signaling procedure in one request), `find_conformance_tests` |
+| Specifications | `lookup_reference` (cause codes, timers, IEs, messages and defined terms), `search_specs`, `read_clause`, `clause_history` (which releases changed a clause), `get_procedure` (a whole signaling procedure in one request), `explore_structure` (the fields of an RRC, NAS, Diameter or SBI message, IE or data type as a tree, with release compare and code export), `find_conformance_tests` |
 | Meetings and TDocs | `search_meeting_documents`, `get_meeting_decisions`, `find_meetings`, `get_tdoc`, `find_simulation_results` (reported gains by company for a RAN1 agenda item or topic) |
 | Companies and positions | `company_positions` |
 | Follow topics (signed-in user) | `find_topics_to_follow`, `list_followed_topics`, `get_followed_topic_updates`, `follow_topic`, `update_followed_topic`, `unfollow_topic` |

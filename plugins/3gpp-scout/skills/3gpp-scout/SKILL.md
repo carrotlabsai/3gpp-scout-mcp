@@ -14,7 +14,8 @@ Use the `3gpp-scout` MCP tools from this plugin when the user needs 3GPP specifi
 3. When the release matters, check `clause_history` for which releases changed the clause.
 4. For what is changing or still under discussion, use `search_meeting_documents` and `get_meeting_decisions`. Find meeting IDs with `find_meetings`. Agreements reach the specs months later.
 5. For one TDoc, use `get_tdoc`. For what companies proposed, supported or opposed on a topic, use `company_positions` with a topic and, if the user names them, companies and a meeting.
-6. Cite every quote with spec number, version and clause, or TDoc number, and link the official 3GPP source the tool returns.
+6. For what is rising or cooling at a meeting, or which companies drive a subject, use `find_trends`, then `get_trend`. Give growth with its interval and say the figures describe that meeting, not a forecast. They need a paid Scout plan; if the tool says so, relay its message and do not suggest buying in the plugin.
+7. Cite every quote with spec number, version and clause, or TDoc number, and link the official 3GPP source the tool returns.
 
 Every result has a role. Conformance test specs test a requirement defined elsewhere: cite the clause in `tested_clauses`, not the test. Use `find_conformance_tests` only when the user asks how a requirement is tested.
 

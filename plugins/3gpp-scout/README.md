@@ -24,7 +24,7 @@ Sign in with your Scout account when Claude Code opens the browser. Purchases ar
 ## What it includes
 
 - Remote MCP server at `https://api.3gppscout.com/mcp/` (Streamable HTTP, OAuth 2.1)
-- A skill that tells Claude how to search specs, read clauses, check meeting decisions and confirm follows before saving
+- A skill that tells Claude how to search specs, read clauses, check meeting decisions, see what is rising at a meeting (paid Scout plans) and confirm follows before saving
 
 ## Example prompts
 

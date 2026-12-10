@@ -114,17 +114,17 @@ Setup prompt for agents: [api.3gppscout.com/agent-setup/prompt.md](https://api.3
 
 ## MCP tools
 
-These are the tools the live server lists today. Names are the exact strings your client sees.
+The live server lists 18 tools to every Scout account: 15 read only, and 3 that change the topics you follow. The two Trends tools are paid and are not counted in the 18. Names are the exact strings your client sees.
 
 | Group | Tools |
 |---|---|
-| Specifications | `lookup_reference` (cause codes, timers, IEs, messages and defined terms), `search_specs`, `read_clause`, `clause_history` (which releases changed a clause), `find_conformance_tests` |
-| Meetings and TDocs | `search_meeting_documents`, `get_meeting_decisions`, `find_meetings`, `get_tdoc` |
+| Specifications | `lookup_reference` (cause codes, timers, IEs, messages and defined terms), `search_specs`, `read_clause`, `clause_history` (which releases changed a clause), `get_procedure` (a whole signaling procedure in one request), `find_conformance_tests` |
+| Meetings and TDocs | `search_meeting_documents`, `get_meeting_decisions`, `find_meetings`, `get_tdoc`, `find_simulation_results` (reported gains by company for a RAN1 agenda item or topic) |
 | Companies and positions | `company_positions` |
 | Follow topics (signed-in user) | `find_topics_to_follow`, `list_followed_topics`, `get_followed_topic_updates`, `follow_topic`, `update_followed_topic`, `unfollow_topic` |
-| Private preview | `find_simulation_results`, `compare_proposal`, `get_proposal_comparison`, `follow_patent` |
+| Trends (paid Scout plan or pay as you go) | `find_trends` (what rose, led or cooled at a meeting, and the companies behind it), `get_trend` (one subject's history with evidence TDocs) |
 
-Search and read tools are read-only. `follow_topic`, `update_followed_topic`, `unfollow_topic` and `follow_patent` change the signed-in user's Scout account. Tool names and parameters can change; the skill guide is the current reference.
+Search, read and Trends tools are read-only. `follow_topic`, `update_followed_topic` and `unfollow_topic` change the signed-in user's Scout account. Trends figures describe a meeting, not a forecast. The Trends tools need a paid Scout plan or pay as you go; on a free account they return a message instead of results. Tool names and parameters can change; the skill guide is the current reference.
 
 Full agent skill (parameters, filters, workflows): [api.3gppscout.com/skill.md](https://api.3gppscout.com/skill.md). ClawHub listing: [chriscarrotlabs/3gpp-scout](https://clawhub.ai/chriscarrotlabs/3gpp-scout).
 
@@ -149,7 +149,7 @@ No. 3GPP Scout is independent. It is not affiliated with, endorsed by, or a part
 
 ## Accounts
 
-A free Scout account works with every tool, and no card is needed. Requests are counted per account; limits and plans are described at https://3gppscout.com/plans/.
+A free Scout account works with every tool except Trends, and no card is needed. Requests are counted per account; limits and plans are described at https://3gppscout.com/plans/.
 
 Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 

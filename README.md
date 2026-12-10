@@ -114,7 +114,7 @@ Setup prompt for agents: [api.3gppscout.com/agent-setup/prompt.md](https://api.3
 
 ## MCP tools
 
-The live server lists 18 tools to every Scout account: 15 read only, and 3 that change the topics you follow. The two Trends tools are paid and are not counted in the 18. Names are the exact strings your client sees.
+The live server lists 20 tools to every Scout account: 17 read only, and 3 that change the topics you follow. The two Trends tools need a paid Scout plan or pay as you go. Names are the exact strings your client sees.
 
 | Group | Tools |
 |---|---|

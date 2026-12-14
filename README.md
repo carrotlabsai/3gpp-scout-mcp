@@ -1,6 +1,6 @@
 # Hosted 3GPP MCP Server
 
-**3GPP Scout** is a [hosted 3GPP MCP server](https://3gppscout.com/mcp/?src=github). It makes 3GPP technical specifications (TS and TR) searchable from Cursor, Claude, Codex, and other MCP clients: 5G NR, LTE, RAN, and 5G core, Rel-15 through Rel-20.
+**3GPP Scout** is a [hosted 3GPP MCP server](https://3gppscout.com/mcp/?src=github). It makes 3GPP technical specifications (TS and TR) searchable from Cursor, Claude, Codex, and other MCP clients: 5G NR, LTE, RAN, and 5G core, Rel-15 through Rel-21.
 
 You do not download the 3GPP FTP archive, parse Word files, or run a local SQLite index. Connect to the remote Model Context Protocol endpoint and search.
 
@@ -14,7 +14,7 @@ This repository is the **public listing and integration page** for the 3GPP Scou
 
 A self-hosted 3GPP MCP typically means: scrape the 3GPP archive, convert `.docx`, build a local database, and keep it current yourself. Scout runs that index as a service. New and revised 3GPP specs are ingested into the live search index as 3GPP publishes them.
 
-The production corpus is **Rel-15 through Rel-20** (8,700+ document versions, 1.3M+ sections). It is not a Rel-15 + Rel-19 subset.
+The production corpus is **Rel-15 through Rel-21** (8,700+ document versions, 1.3M+ sections). It is not a Rel-15 + Rel-19 subset.
 
 ## What you can search
 
@@ -142,7 +142,7 @@ No. Scout is a remote MCP server operated by [Carrot Labs](https://carrotlabs.ai
 Add the Streamable HTTP URL above. OAuth on first use. No local 3GPP MCP install.
 
 **Which 3GPP releases?**
-Rel-15 through Rel-20, the published TS/TR set. The index stays current as 3GPP publishes.
+Rel-15 through Rel-21, the published TS/TR set. The index stays current as 3GPP publishes.
 
 **Is this an official 3GPP or ETSI product?**
 No. 3GPP Scout is independent. It is not affiliated with, endorsed by, or a partner of 3GPP or ETSI.

@@ -1,11 +1,11 @@
 ---
 name: 3gpp-scout
-description: Hosted 3GPP MCP server for semantic search over Rel-15 through Rel-20 TS/TR (5G NR, LTE, RAN, 5G core). Connect to https://api.3gppscout.com/mcp/. No local index.
+description: Hosted 3GPP MCP server for semantic search over Rel-15 through Rel-21 TS/TR (5G NR, LTE, RAN, 5G core). Connect to https://api.3gppscout.com/mcp/. No local index.
 ---
 
 # 3GPP Scout
 
-3GPP Scout is a **hosted 3GPP MCP server**. Use it when the user needs 3GPP technical specifications: 5G NR (38-series), LTE (36-series), 5G system architecture (TS 23.501), RRC (TS 38.331), NAS, security, charging, or other TS/TR in Rel-15 through Rel-20.
+3GPP Scout is a **hosted 3GPP MCP server**. Use it when the user needs 3GPP technical specifications: 5G NR (38-series), LTE (36-series), 5G system architecture (TS 23.501), RRC (TS 38.331), NAS, security, charging, or other TS/TR in Rel-15 through Rel-21.
 
 ## Connect
 

@@ -1,6 +1,6 @@
 ---
 name: 3gpp-scout
-description: Answer questions about 3GPP specifications (TS and TR, Rel-15 through Rel-20), TDocs, meeting decisions and company positions with the 3GPP Scout MCP tools. Use for 5G NR, LTE, RAN, 5G core, NAS, security or charging questions that need spec text and citations.
+description: Answer questions about 3GPP specifications (TS and TR, Rel-15 through Rel-21), TDocs, meeting decisions and company positions with the 3GPP Scout MCP tools. Use for 5G NR, LTE, RAN, 5G core, NAS, security or charging questions that need spec text and citations.
 ---
 
 # 3GPP Scout

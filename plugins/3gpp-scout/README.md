@@ -1,6 +1,6 @@
 # 3GPP Scout
 
-3GPP Scout is a hosted MCP plugin for Claude Code. It searches an index of public 3GPP technical specifications (TS and TR, Rel-15 through Rel-20), meeting contributions (TDocs), meeting decisions and company positions, and returns short excerpts with document number, version, clause and a link to the official source.
+3GPP Scout is a hosted MCP plugin for Claude Code. It searches an index of public 3GPP technical specifications (TS and TR, Rel-15 through Rel-21), meeting contributions (TDocs), meeting decisions and company positions, and returns short excerpts with document number, version, clause and a link to the official source.
 
 ## Install
 

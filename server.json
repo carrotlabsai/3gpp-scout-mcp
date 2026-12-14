@@ -3,7 +3,7 @@
   "name": "com.3gppscout/scout",
   "title": "3GPP Scout",
   "description": "Hosted 3GPP MCP server for Rel-15 to Rel-21 TS/TR search. Index stays current.",
-  "version": "1.2.2",
+  "version": "1.2.1",
   "websiteUrl": "https://3gppscout.com/mcp/?src=github",
   "repository": {
     "url": "https://github.com/carrotlabsai/3gpp-scout-mcp",

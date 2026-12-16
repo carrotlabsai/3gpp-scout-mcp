@@ -56,7 +56,17 @@ def validate(root=ROOT):
     compat_mcp = json.loads((root / ".mcp.json").read_text())["mcpServers"]
     assert {name: value["url"] for name, value in portable_mcp.items()} == {name: value["url"] for name, value in compat_mcp.items()}
     assert list(portable_mcp.values())[0]["url"] == "https://api.3gppscout.com/mcp/"
+    validate_hermes(root)
     return recording
+
+
+def validate_hermes(root=ROOT):
+    hermes = root.parents[1] / "hermes"
+    assert (hermes / "skills/3gpp-scout/SKILL.md").read_text() == (root / "skills/3gpp-scout/SKILL.md").read_text(), "hermes/ skill differs; copy it from the plugin"
+    servers = json.loads((hermes / "mcp.json").read_text())["mcpServers"]
+    assert {name: value["url"] for name, value in servers.items()} == {"3gpp-scout": "https://api.3gppscout.com/mcp/"}
+    manifest = json.loads((hermes / "plugin.json").read_text())
+    assert manifest["extensions"]["com.nousresearch.hermes"]["servers"]["3gpp-scout"]["trust"] == "untrusted"
 
 
 def build(output):

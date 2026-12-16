@@ -1,0 +1,81 @@
+identity:
+  name: search_specs
+  author: carrotlabsai
+  label:
+    en_US: Search Specs
+    zh_Hans: 检索规范
+description:
+  human:
+    en_US: Find the 3GPP specification clauses that define a behavior, procedure, message or parameter.
+    zh_Hans: 查找定义某个行为、流程、消息或参数的 3GPP 规范条款。
+  llm: 'Find the clauses that define a behavior, procedure, message, parameter or value in 3GPP specifications. Returns normative specs only by default (requirements, stage 2 architecture and stage 3 protocol), newest indexed version first, each with its role, release, clause, title and an excerpt. Conformance tests and study reports it leaves out are counted in left_out_by_role; set role to include them. Then call read_clause on the best hit. A result with page_url has a public Scout page for its spec on 3gppscout.com: link the spec name to page_url in your answer.'
+parameters:
+- name: query
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Query
+    zh_Hans: 查询
+  human_description:
+    en_US: 'The behavior or term in plain words, e.g. ''UE action on attach reject with cause #11'' or ''SIB19 ephemeris''.'
+    zh_Hans: 'The behavior or term in plain words, e.g. ''UE action on attach reject with cause #11'' or ''SIB19 ephemeris''.'
+  llm_description: 'The behavior or term in plain words, e.g. ''UE action on attach reject with cause #11'' or ''SIB19 ephemeris''.'
+- name: spec
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Spec
+    zh_Hans: 规范编号
+  human_description:
+    en_US: Only this document, e.g. '24.501' or '38.901'.
+    zh_Hans: Only this document, e.g. '24.501' or '38.901'.
+  llm_description: Only this document, e.g. '24.501' or '38.901'.
+- name: series
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Series
+    zh_Hans: 规范系列
+  human_description:
+    en_US: Only this series, e.g. '24' (NAS), '38' (NR radio), '23' (architecture).
+    zh_Hans: Only this series, e.g. '24' (NAS), '38' (NR radio), '23' (architecture).
+  llm_description: Only this series, e.g. '24' (NAS), '38' (NR radio), '23' (architecture).
+- name: release
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Release
+    zh_Hans: Release
+  human_description:
+    en_US: Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept).
+    zh_Hans: Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept).
+  llm_description: Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept).
+- name: role
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Role
+    zh_Hans: 规范类型
+  human_description:
+    en_US: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
+    zh_Hans: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
+  llm_description: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Limit
+    zh_Hans: 结果数量
+  human_description:
+    en_US: Results to return (default 6).
+    zh_Hans: Results to return (default 6).
+  llm_description: Results to return (default 6).
+extra:
+  python:
+    source: tools/search_specs.py

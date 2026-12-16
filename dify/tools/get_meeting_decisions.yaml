@@ -1,0 +1,72 @@
+identity:
+  name: get_meeting_decisions
+  author: carrotlabsai
+  label:
+    en_US: Get Meeting Decisions
+    zh_Hans: 会议结论
+description:
+  human:
+    en_US: List what a 3GPP meeting agreed, approved, endorsed or rejected, optionally for one topic.
+    zh_Hans: 列出某次 3GPP 会议的结论：同意、批准、认可或拒绝的内容，可按主题筛选。
+  llm: 'List what one 3GPP meeting agreed, approved, endorsed or rejected (agreements, approved CRs, way forwards, LS outcomes), optionally only for a topic or agenda item. A group in place of a meeting ID (meeting=''RAN1'' or ''SA2'') gives its latest meeting, and meeting_resolution says which. For what was decided recently across meetings, set recorded_since and leave meeting empty (every group) or give groups (meeting=''RAN1,SA2''): decisions come newest first, each with its meeting_id, and meetings lists the meetings with how many each. agenda_items lists the agenda items that have decisions, with counts: pick one from it rather than trying agenda items one by one. When no decision matches the topic, the meeting''s unfiltered list comes back instead, closest first, with topic_match.fallback and a message saying so. Each decision has recorded_at, when Scout recorded it; recorded_since keeps only those recorded since a date, for what was decided recently. A meeting''s report is often posted
+    weeks after the meeting. Check meeting_status first: in_session, awaiting_reports (final chair notes or report not read yet) or not_started mean the list holds only what is recorded so far, not the meeting''s outcome; closed means its records were read. An ended meeting with nothing recorded yet has a message on what is processed and whether 3GPP has posted outcomes, and check_back_after, when to ask again; an empty list then is not evidence that nothing was agreed. completeness says in one line how complete the list is: coverage.pending names decision sources not processed yet (they can add decisions), coverage.unavailable those with no file Scout can read (none posted, or unreadable), unconfirmed summary records are left out, and register_only decisions carry the register''s outcome without recorded text. Find meeting IDs with find_meetings. A meeting with page_url has a public Scout page on 3gppscout.com (preview, agreements and summary): link the meeting name to page_url in your
+    answer.'
+parameters:
+- name: meeting
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Meeting
+    zh_Hans: 会议
+  human_description:
+    en_US: Meeting ID, e.g. 'R1-126' or 'R2-135-bis', or a group such as 'RAN1' or 'SA2' for its latest meeting. With recorded_since, groups (comma-separated) give their recent meetings together, and no meeting gives every group.
+    zh_Hans: Meeting ID, e.g. 'R1-126' or 'R2-135-bis', or a group such as 'RAN1' or 'SA2' for its latest meeting. With recorded_since, groups (comma-separated) give their recent meetings together, and no meeting gives every group.
+  llm_description: Meeting ID, e.g. 'R1-126' or 'R2-135-bis', or a group such as 'RAN1' or 'SA2' for its latest meeting. With recorded_since, groups (comma-separated) give their recent meetings together, and no meeting gives every group.
+- name: topic
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Topic
+    zh_Hans: 主题
+  human_description:
+    en_US: Topic, matched by meaning and exact identifiers, e.g. 'NTN timing advance'. Needs one meeting.
+    zh_Hans: Topic, matched by meaning and exact identifiers, e.g. 'NTN timing advance'. Needs one meeting.
+  llm_description: Topic, matched by meaning and exact identifiers, e.g. 'NTN timing advance'. Needs one meeting.
+- name: agenda_item
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Agenda item
+    zh_Hans: 议程项
+  human_description:
+    en_US: Agenda items, comma-separated; '10.7' also matches 10.7.1. Needs one meeting.
+    zh_Hans: Agenda items, comma-separated; '10.7' also matches 10.7.1. Needs one meeting.
+  llm_description: Agenda items, comma-separated; '10.7' also matches 10.7.1. Needs one meeting.
+- name: decision_type
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Decision type
+    zh_Hans: 结论类型
+  human_description:
+    en_US: 'Comma-separated decision types, e.g. ''agreement,approved_cr''. Default: every type; noted only with a topic or agenda_item.'
+    zh_Hans: 'Comma-separated decision types, e.g. ''agreement,approved_cr''. Default: every type; noted only with a topic or agenda_item.'
+  llm_description: 'Comma-separated decision types, e.g. ''agreement,approved_cr''. Default: every type; noted only with a topic or agenda_item.'
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Limit
+    zh_Hans: 结果数量
+  human_description:
+    en_US: Results to return (default 20).
+    zh_Hans: Results to return (default 20).
+  llm_description: Results to return (default 20).
+extra:
+  python:
+    source: tools/get_meeting_decisions.py

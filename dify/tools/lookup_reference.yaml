@@ -1,0 +1,38 @@
+identity:
+  name: lookup_reference
+  author: carrotlabsai
+  label:
+    en_US: Look Up Reference
+    zh_Hans: 查询术语与代码
+description:
+  human:
+    en_US: Look up a NAS cause code, timer, information element, message or defined term.
+    zh_Hans: 查询 NAS 原因值、定时器、信息元素、消息或规范定义的术语。
+  llm: 'Look up a NAS cause code, an RRC or NAS timer, an information element or message by name or number, e.g. ''5GMM cause #7'', ''T300'', ''T3346'', ''EMM cause 22'', ''UE security capability IE'', or a term, abbreviation or symbol a spec defines in its clause 3, e.g. ''IoT NTN TDD'' or ''LP-WUS''. Returns the defining clause, its meaning, value or definition, and the release, from the newest indexed version. For a term defined differently across specs, it returns the distinct definitions, best first, with the other specs that give the same text. An RRC timer (TS 38.331, TS 36.331) comes with its start, stop and expiry, the values its IE fields allow and the clause its expiry points to; a timer name RRC and NAS both use gives one entry per spec, RRC first. ASN.1 type and constant names (SRS-PosResourceSet-r16, MeasConfig, id-MeasurementQuantities-Item), NGAP, XnAP, F1AP, NRPPa and LPP PDUs, AVPs and Diameter commands from any spec are matched ignoring case, hyphens and release suffix,
+    and an ASN.1 entry''s text is its assignment. A stage 1 requirement number such as ''R-5.17-004'' or ''[R.5.1-001] in TS 22.186'' returns the requirement sentence with its spec, version and clause, one entry per spec that numbers it, voided ones marked with where they moved. When nothing defines the name, it returns the closest spec search results instead (answered_by ''search'').'
+parameters:
+- name: q
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Q
+    zh_Hans: 查询项
+  human_description:
+    en_US: 'The item as asked, e.g. ''5GMM cause #78'', ''T3512 default value'' or ''what is IoT NTN TDD''.'
+    zh_Hans: 'The item as asked, e.g. ''5GMM cause #78'', ''T3512 default value'' or ''what is IoT NTN TDD''.'
+  llm_description: 'The item as asked, e.g. ''5GMM cause #78'', ''T3512 default value'' or ''what is IoT NTN TDD''.'
+- name: release
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Release
+    zh_Hans: Release
+  human_description:
+    en_US: Answer from this release, e.g. 'Rel-18'.
+    zh_Hans: Answer from this release, e.g. 'Rel-18'.
+  llm_description: Answer from this release, e.g. 'Rel-18'.
+extra:
+  python:
+    source: tools/lookup_reference.py

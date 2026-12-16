@@ -1,0 +1,60 @@
+identity:
+  name: get_procedure
+  author: carrotlabsai
+  label:
+    en_US: Get Procedure
+    zh_Hans: 获取信令流程
+description:
+  human:
+    en_US: Get a whole signaling procedure in order, with the clause, nodes and messages of each step.
+    zh_Hans: 按顺序获取完整信令流程，包括每一步的条款、网元和消息。
+  llm: 'Get a whole signaling procedure in one call instead of reading it clause by clause, e.g. ''5GS initial registration'', ''RRC connection establishment'', ''MCPTT prearranged group call'' or ''S6a attach''. Returns its steps in signaling order with the clause of each, the nodes that act, the messages each sends or receives, and short excerpts of each node''s checks (the conditional ''shall'' sentences); the messages in order with their direction and mandatory and conditional fields (from the NAS message table, the RRC ASN.1 or the Diameter command); every cause value, Diameter result code or SIP response the steps name, with its number and name; and the timers each step starts, stops or handles on expiry. A procedure with variants (initial or mobility registration) is narrowed to the one the name asks for and lists the others. Counts as one request. It returns no full clause text, only excerpts of at most 50 words and at most 2,000 words per call: read a step in full with read_clause
+    and its clause.'
+parameters:
+- name: name
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Name
+    zh_Hans: 流程名称
+  human_description:
+    en_US: The procedure, e.g. 'NAS registration', 'RRC connection establishment' or 'S6a attach'.
+    zh_Hans: The procedure, e.g. 'NAS registration', 'RRC connection establishment' or 'S6a attach'.
+  llm_description: The procedure, e.g. 'NAS registration', 'RRC connection establishment' or 'S6a attach'.
+- name: spec
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Spec
+    zh_Hans: 规范编号
+  human_description:
+    en_US: The spec that defines it, e.g. '24.501'. Omit to pick it from the name.
+    zh_Hans: The spec that defines it, e.g. '24.501'. Omit to pick it from the name.
+  llm_description: The spec that defines it, e.g. '24.501'. Omit to pick it from the name.
+- name: clause
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Clause
+    zh_Hans: 条款编号
+  human_description:
+    en_US: The procedure's clause, or up to 4 comma-separated clauses in order, e.g. '5.2.3.1,5.2.1.1'. Needs spec.
+    zh_Hans: The procedure's clause, or up to 4 comma-separated clauses in order, e.g. '5.2.3.1,5.2.1.1'. Needs spec.
+  llm_description: The procedure's clause, or up to 4 comma-separated clauses in order, e.g. '5.2.3.1,5.2.1.1'. Needs spec.
+- name: release
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Release
+    zh_Hans: Release
+  human_description:
+    en_US: Answer from this release, e.g. 'Rel-16'.
+    zh_Hans: Answer from this release, e.g. 'Rel-16'.
+  llm_description: Answer from this release, e.g. 'Rel-16'.
+extra:
+  python:
+    source: tools/get_procedure.py

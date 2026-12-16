@@ -1,0 +1,26 @@
+identity:
+  name: get_tdoc
+  author: carrotlabsai
+  label:
+    en_US: Get TDoc
+    zh_Hans: 获取 TDoc
+description:
+  human:
+    en_US: 'Get one TDoc by number: title, sources, meeting, status, decision and quoted proposals.'
+    zh_Hans: 按编号获取 TDoc：标题、来源公司、会议、状态、结论和提案原文。
+  llm: 'Get one TDoc by number: title, sources, meeting, agenda item, register status and decision, revision links (is_revision_of, revised_to) and merges (merged_into, merged_from), and its quoted proposals, observations and agreements.'
+parameters:
+- name: tdoc
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Tdoc
+    zh_Hans: TDoc 编号
+  human_description:
+    en_US: TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).
+    zh_Hans: TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).
+  llm_description: TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).
+extra:
+  python:
+    source: tools/get_tdoc.py

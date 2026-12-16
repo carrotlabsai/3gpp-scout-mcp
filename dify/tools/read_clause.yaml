@@ -1,0 +1,103 @@
+identity:
+  name: read_clause
+  author: carrotlabsai
+  label:
+    en_US: Read Clause
+    zh_Hans: 读取条款
+description:
+  human:
+    en_US: Read one clause of a 3GPP specification with its version, release and official link.
+    zh_Hans: 读取 3GPP 规范的某一条款，附版本、Release 和官方链接。
+  llm: 'Read one clause of a 3GPP specification: the newest indexed version by default, with its role, version, release, citation and official link. When later versions renumbered or removed the clause, it returns the newest version that has it, and note says where the clause is now. A call returns at most 2,000 words. When a clause is longer (truncated is set), call again with term to read the part around a word, value or cause number, e.g. term=''#22''. Set list_subclauses to also get the clause''s outline. Named parts such as ''6.2.2 RRCReconfiguration'' or ''9.2.1.1.9.1 (1)'' can be read directly: put the part''s name after the clause number. A result with page_url has a public Scout page for its spec on 3gppscout.com: link the spec name to page_url in your answer.'
+parameters:
+- name: spec
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Spec
+    zh_Hans: 规范编号
+  human_description:
+    en_US: Document number, e.g. '24.301', '38.331', '36.523-1'.
+    zh_Hans: Document number, e.g. '24.301', '38.331', '36.523-1'.
+  llm_description: Document number, e.g. '24.301', '38.331', '36.523-1'.
+- name: clause
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Clause
+    zh_Hans: 条款编号
+  human_description:
+    en_US: 'Clause number, e.g. ''5.5.1.2.5'', ''A.1'', ''6.3.2''. For a clause that holds named parts (TS 38.331 6.2.2 lists one per RRC message) add the part''s name after the number: ''6.2.2 RRCReconfiguration''.'
+    zh_Hans: 'Clause number, e.g. ''5.5.1.2.5'', ''A.1'', ''6.3.2''. For a clause that holds named parts (TS 38.331 6.2.2 lists one per RRC message) add the part''s name after the number: ''6.2.2 RRCReconfiguration''.'
+  llm_description: 'Clause number, e.g. ''5.5.1.2.5'', ''A.1'', ''6.3.2''. For a clause that holds named parts (TS 38.331 6.2.2 lists one per RRC message) add the part''s name after the number: ''6.2.2 RRCReconfiguration''.'
+- name: release
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Release
+    zh_Hans: Release
+  human_description:
+    en_US: Read this release instead of the newest, e.g. 'Rel-17'.
+    zh_Hans: Read this release instead of the newest, e.g. 'Rel-17'.
+  llm_description: Read this release instead of the newest, e.g. 'Rel-17'.
+- name: version
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Version
+    zh_Hans: 版本
+  human_description:
+    en_US: Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text.
+    zh_Hans: Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text.
+  llm_description: Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text.
+- name: list_subclauses
+  type: boolean
+  required: false
+  form: llm
+  label:
+    en_US: List subclauses
+    zh_Hans: 列出子条款
+  human_description:
+    en_US: Also list sub-clause numbers and titles.
+    zh_Hans: Also list sub-clause numbers and titles.
+  llm_description: Also list sub-clause numbers and titles.
+- name: term
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Term
+    zh_Hans: 关键词
+  human_description:
+    en_US: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
+    zh_Hans: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
+  llm_description: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
+- name: window_words
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Window words
+    zh_Hans: 上下文字数
+  human_description:
+    en_US: 'With term: words to return (100 to 2,000).'
+    zh_Hans: 'With term: words to return (100 to 2,000).'
+  llm_description: 'With term: words to return (100 to 2,000).'
+- name: occurrence
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Occurrence
+    zh_Hans: 第几处匹配
+  human_description:
+    en_US: 'With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.'
+    zh_Hans: 'With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.'
+  llm_description: 'With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.'
+extra:
+  python:
+    source: tools/read_clause.py

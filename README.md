@@ -35,7 +35,7 @@ Results carry citations: specification number, version, release and section for 
 
 Citations from the hosted chat app link to the specification's folder on the 3GPP FTP archive, not to a sentence-level PDF deep-link.
 
-## Connect an agent (Cursor, Claude, Codex, Gemini CLI)
+## Connect an agent (Cursor, Claude, Codex, Gemini CLI, Hermes, Dify)
 
 Official registry name: [`com.3gppscout/scout`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.3gppscout/scout)
 
@@ -106,6 +106,19 @@ gemini extensions install https://github.com/carrotlabsai/3gpp-scout-mcp
 
 The extension ([`gemini-extension.json`](gemini-extension.json)) adds the hosted MCP server and the Scout skill as context. Run `/mcp auth 3gpp-scout` in a session to sign in with your Scout account.
 
+### Hermes Agent
+
+```bash
+hermes mcp add 3gpp-scout --url https://api.3gppscout.com/mcp/ --auth oauth
+hermes mcp login 3gpp-scout
+```
+
+Or install the portable plugin in [`hermes/`](hermes) (server wiring and the Scout skill). Chinese setup guide: [3gppscout.com/zh/hermes/](https://3gppscout.com/zh/hermes/).
+
+### Dify
+
+Add `https://api.3gppscout.com/mcp/` under Tools, MCP, or use the tool plugin in [`dify/`](dify), which takes a Scout API key.
+
 ### Verify
 
 Ask your agent to call `read_clause` with `spec=38.331`, `clause=5.3.5.3` and `release=Rel-18`. You should get the clause text with its version and a link to the official 3GPP source. Do not list the entire corpus as a health check.
@@ -166,6 +179,9 @@ Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 | `.agents/plugins/marketplace.json` | Codex and ChatGPT desktop plugin marketplace |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace |
 | `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skill) |
+| `hermes/` | Portable plugin for the Hermes Agent catalog (MCP server wiring and skill) |
+| `dify/` | Dify tool plugin source (API key) |
+| `lobehub/lhm.plugin.json` | LobeHub Market listing manifest (`lhm plugin publish`) |
 | `docs/claude-code-directory-submission.md` | Anthropic directory submission packet for Claude Code |
 
 `server.json` is discovery metadata. It does not contain credentials, prompts, or the search implementation. Do not open issues asking for the private monorepo or a self-host package. That is not what this repo is.

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "3gpp-scout",
+  "version": "1.0.0",
+  "description": "Connects Hermes to 3GPP Scout's hosted MCP server: search 3GPP specifications (Rel-15 through Rel-21), TDocs, meeting decisions and company positions, with spec number, version and clause on every excerpt. Sign in with a free Scout account.",
+  "author": {
+    "name": "Carrot Labs AI, Inc.",
+    "email": "contact@3gppscout.com",
+    "url": "https://3gppscout.com"
+  },
+  "homepage": "https://3gppscout.com/mcp/?src=hermes-catalog",
+  "repository": "https://github.com/carrotlabsai/3gpp-scout-mcp",
+  "license": "MIT",
+  "keywords": [
+    "3gpp",
+    "5g",
+    "nr",
+    "lte",
+    "telecom",
+    "specifications",
+    "tdoc",
+    "mcp",
+    "协议",
+    "规范",
+    "标准",
+    "提案",
+    "会议纪要"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "3gpp-scout": {
+          "trust": "untrusted",
+          "timeout": 120
+        }
+      }
+    }
+  }
+}

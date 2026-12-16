@@ -1,0 +1,159 @@
+identity:
+  name: search_meeting_documents
+  author: carrotlabsai
+  label:
+    en_US: Search Meeting Documents
+    zh_Hans: 检索会议文稿
+description:
+  human:
+    en_US: Search 3GPP TDocs (contributions, CRs, LSs, reports) by topic, group, meeting, spec or company.
+    zh_Hans: 按主题、工作组、会议、规范或公司检索 3GPP TDoc（文稿、CR、LS、报告）。
+  llm: 'Search 3GPP meeting contributions, CRs, way forwards, LSs and reports (TDocs) by topic, with optional working group, meeting, target spec, company and date filters. Returns one passage per TDoc with its meeting, agenda item, sources, register status and posted_at. Use for what is being proposed or changed, which the published specs do not show yet. Older TDocs (meetings before the text-indexed window: RAN1 to RAN3 since 2016, other groups since 2018) come back in catalog_only_results, matched by title, agenda title and abstract (titles naming only some of a long query''s terms are marked as partial title matches): title and register metadata only, not text, so read one with get_tdoc before quoting it. For prior art before a date, set until. completeness names the meetings searched and says when part of the search did not finish: retry then before concluding that nothing exists. since and until filter on the meeting''s start date, not on when a document was posted. For what was posted
+    recently, set posted_since (register upload date); without a query it lists the newest uploads first. For every TDoc at one meeting that mentions a term ("every RAN #114 TDoc that mentions WRC-27"), set all_mentions with that meeting and the exact term as query: it scans every indexed passage and title of the meeting (also WRC 27 and WRC27) and returns the complete list, with scan naming the TDocs that have no searchable text yet. Page with offset=next_offset.'
+parameters:
+- name: query
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Query
+    zh_Hans: 查询
+  human_description:
+    en_US: Topic or exact term, e.g. 'NTN uplink timing advance' or 'ta-CommonDrift'. Optional with posted_since or posted_until.
+    zh_Hans: Topic or exact term, e.g. 'NTN uplink timing advance' or 'ta-CommonDrift'. Optional with posted_since or posted_until.
+  llm_description: Topic or exact term, e.g. 'NTN uplink timing advance' or 'ta-CommonDrift'. Optional with posted_since or posted_until.
+- name: group
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Group
+    zh_Hans: 工作组
+  human_description:
+    en_US: Working groups, comma-separated, e.g. 'R1', 'R2,R3', 'S2', 'C1'.
+    zh_Hans: Working groups, comma-separated, e.g. 'R1', 'R2,R3', 'S2', 'C1'.
+  llm_description: Working groups, comma-separated, e.g. 'R1', 'R2,R3', 'S2', 'C1'.
+- name: meeting
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Meeting
+    zh_Hans: 会议
+  human_description:
+    en_US: Meeting IDs, comma-separated, e.g. 'R2-135-bis'.
+    zh_Hans: Meeting IDs, comma-separated, e.g. 'R2-135-bis'.
+  llm_description: Meeting IDs, comma-separated, e.g. 'R2-135-bis'.
+- name: spec
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Spec
+    zh_Hans: 规范编号
+  human_description:
+    en_US: Target spec of CRs, e.g. '38.331'.
+    zh_Hans: Target spec of CRs, e.g. '38.331'.
+  llm_description: Target spec of CRs, e.g. '38.331'.
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+    zh_Hans: 公司
+  human_description:
+    en_US: Source company, e.g. 'Nokia'.
+    zh_Hans: Source company, e.g. 'Nokia'.
+  llm_description: Source company, e.g. 'Nokia'.
+- name: doc_kind
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Doc kind
+    zh_Hans: 文稿类型
+  human_description:
+    en_US: 'Comma-separated: contribution, pcr, cr, draft_cr, cr_pack, summary, way_forward, ls_in, ls_out, report, chair_notes, agenda, wid, sid, status_report, work_plan, draft_spec.'
+    zh_Hans: 'Comma-separated: contribution, pcr, cr, draft_cr, cr_pack, summary, way_forward, ls_in, ls_out, report, chair_notes, agenda, wid, sid, status_report, work_plan, draft_spec.'
+  llm_description: 'Comma-separated: contribution, pcr, cr, draft_cr, cr_pack, summary, way_forward, ls_in, ls_out, report, chair_notes, agenda, wid, sid, status_report, work_plan, draft_spec.'
+- name: since
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Since
+    zh_Hans: 起始日期
+  human_description:
+    en_US: 'Meeting start date: meetings starting on or after YYYY-MM-DD. Not when a document was posted.'
+    zh_Hans: 'Meeting start date: meetings starting on or after YYYY-MM-DD. Not when a document was posted.'
+  llm_description: 'Meeting start date: meetings starting on or after YYYY-MM-DD. Not when a document was posted.'
+- name: until
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Until
+    zh_Hans: 截止日期
+  human_description:
+    en_US: 'Meeting start date: meetings starting on or before YYYY-MM-DD.'
+    zh_Hans: 'Meeting start date: meetings starting on or before YYYY-MM-DD.'
+  llm_description: 'Meeting start date: meetings starting on or before YYYY-MM-DD.'
+- name: posted_since
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Posted since
+    zh_Hans: 上传起始日期
+  human_description:
+    en_US: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates.
+    zh_Hans: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates.
+  llm_description: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates.
+- name: posted_until
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Posted until
+    zh_Hans: 上传截止日期
+  human_description:
+    en_US: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
+    zh_Hans: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
+  llm_description: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Limit
+    zh_Hans: 结果数量
+  human_description:
+    en_US: Results to return (default 8).
+    zh_Hans: Results to return (default 8).
+  llm_description: Results to return (default 8).
+- name: all_mentions
+  type: boolean
+  required: false
+  form: llm
+  label:
+    en_US: All mentions
+    zh_Hans: 全部提及
+  human_description:
+    en_US: List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.
+    zh_Hans: List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.
+  llm_description: List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.
+- name: offset
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Offset
+    zh_Hans: 偏移量
+  human_description:
+    en_US: 'all_mentions only: next_offset of the previous page.'
+    zh_Hans: 'all_mentions only: next_offset of the previous page.'
+  llm_description: 'all_mentions only: next_offset of the previous page.'
+extra:
+  python:
+    source: tools/search_meeting_documents.py

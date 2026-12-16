@@ -1,0 +1,81 @@
+identity:
+  name: company_positions
+  author: carrotlabsai
+  label:
+    en_US: Company Positions
+    zh_Hans: 公司立场
+description:
+  human:
+    en_US: Find which companies proposed, supported or opposed something in 3GPP meetings, quoted from their TDocs.
+    zh_Hans: 查找各公司在 3GPP 会议中对某议题的提议、支持或反对，并引用其 TDoc 原文。
+  llm: Find which companies proposed, supported or opposed something in 3GPP meetings, quoted from their TDocs. Filter by companies, working group, meeting or stance.
+parameters:
+- name: query
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Query
+    zh_Hans: 查询
+  human_description:
+    en_US: What to find, e.g. 'common TA drift' or 'AI/ML beam management'.
+    zh_Hans: What to find, e.g. 'common TA drift' or 'AI/ML beam management'.
+  llm_description: What to find, e.g. 'common TA drift' or 'AI/ML beam management'.
+- name: companies
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Companies
+    zh_Hans: 公司
+  human_description:
+    en_US: Only these companies, comma-separated.
+    zh_Hans: Only these companies, comma-separated.
+  llm_description: Only these companies, comma-separated.
+- name: group
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Group
+    zh_Hans: 工作组
+  human_description:
+    en_US: Working group, e.g. 'R1'.
+    zh_Hans: Working group, e.g. 'R1'.
+  llm_description: Working group, e.g. 'R1'.
+- name: meeting
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Meeting
+    zh_Hans: 会议
+  human_description:
+    en_US: Meeting ID, e.g. 'R1-126'.
+    zh_Hans: Meeting ID, e.g. 'R1-126'.
+  llm_description: Meeting ID, e.g. 'R1-126'.
+- name: stance
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Stance
+    zh_Hans: 立场
+  human_description:
+    en_US: 'Only these stances, comma-separated: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
+    zh_Hans: 'Only these stances, comma-separated: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
+  llm_description: 'Only these stances, comma-separated: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Limit
+    zh_Hans: 结果数量
+  human_description:
+    en_US: Results to return (default 10).
+    zh_Hans: Results to return (default 10).
+  llm_description: Results to return (default 10).
+extra:
+  python:
+    source: tools/company_positions.py

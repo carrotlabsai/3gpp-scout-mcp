@@ -56,6 +56,28 @@ parameters:
     en_US: 'Comma-separated decision types, e.g. ''agreement,approved_cr''. Default: every type; noted only with a topic or agenda_item.'
     zh_Hans: 'Comma-separated decision types, e.g. ''agreement,approved_cr''. Default: every type; noted only with a topic or agenda_item.'
   llm_description: 'Comma-separated decision types, e.g. ''agreement,approved_cr''. Default: every type; noted only with a topic or agenda_item.'
+- name: recorded_since
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Recorded since
+    zh_Hans: 记录起始日期
+  human_description:
+    en_US: Decisions Scout recorded on or after YYYY-MM-DD (UTC). Without a meeting ID, lists them across recent meetings.
+    zh_Hans: Decisions Scout recorded on or after YYYY-MM-DD (UTC). Without a meeting ID, lists them across recent meetings.
+  llm_description: Decisions Scout recorded on or after YYYY-MM-DD (UTC). Without a meeting ID, lists them across recent meetings.
+- name: recorded_until
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Recorded until
+    zh_Hans: 记录截止日期
+  human_description:
+    en_US: Decisions Scout recorded on or before YYYY-MM-DD (UTC).
+    zh_Hans: Decisions Scout recorded on or before YYYY-MM-DD (UTC).
+  llm_description: Decisions Scout recorded on or before YYYY-MM-DD (UTC).
 - name: limit
   type: number
   required: false

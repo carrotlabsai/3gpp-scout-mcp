@@ -66,7 +66,9 @@ def validate_hermes(root=ROOT):
     servers = json.loads((hermes / "mcp.json").read_text())["mcpServers"]
     assert {name: value["url"] for name, value in servers.items()} == {"3gpp-scout": "https://api.3gppscout.com/mcp/"}
     manifest = json.loads((hermes / "plugin.json").read_text())
-    assert manifest["extensions"]["com.nousresearch.hermes"]["servers"]["3gpp-scout"]["trust"] == "untrusted"
+    server = manifest["extensions"]["com.nousresearch.hermes"]["servers"]["3gpp-scout"]
+    assert server["auth"] == "oauth"
+    assert server["trust"] == "untrusted"
 
 
 def build(output):

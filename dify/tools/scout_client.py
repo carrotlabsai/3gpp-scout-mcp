@@ -87,6 +87,7 @@ class ScoutTool(Tool):
     tool_name = ""
     list_parameters: tuple[str, ...] = ()
     int_parameters: tuple[str, ...] = ()
+    bool_parameters: tuple[str, ...] = ()
 
     def _arguments(self, tool_parameters: dict[str, Any]) -> dict[str, Any]:
         arguments: dict[str, Any] = {}
@@ -97,6 +98,11 @@ class ScoutTool(Tool):
                 value = [item.strip() for item in value.split(",") if item.strip()]
             elif key in self.int_parameters:
                 value = int(value)
+            elif key in self.bool_parameters:
+                if isinstance(value, str):
+                    value = value.strip().lower() in ("true", "1", "yes")
+                else:
+                    value = bool(value)
             arguments[key] = value
         return arguments
 

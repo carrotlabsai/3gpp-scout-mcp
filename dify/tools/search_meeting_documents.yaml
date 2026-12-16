@@ -99,6 +99,50 @@ parameters:
     en_US: 'Meeting start date: meetings starting on or before YYYY-MM-DD.'
     zh_Hans: 'Meeting start date: meetings starting on or before YYYY-MM-DD.'
   llm_description: 'Meeting start date: meetings starting on or before YYYY-MM-DD.'
+- name: posted_since
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Posted since
+    zh_Hans: 上传起始日期
+  human_description:
+    en_US: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC).
+    zh_Hans: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC).
+  llm_description: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC).
+- name: posted_until
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Posted until
+    zh_Hans: 上传截止日期
+  human_description:
+    en_US: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
+    zh_Hans: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
+  llm_description: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
+- name: all_mentions
+  type: boolean
+  required: false
+  form: llm
+  label:
+    en_US: All mentions
+    zh_Hans: 全部提及
+  human_description:
+    en_US: List every TDoc of one meeting whose text or title contains query as an exact term (50 per page). Needs one meeting.
+    zh_Hans: List every TDoc of one meeting whose text or title contains query as an exact term (50 per page). Needs one meeting.
+  llm_description: List every TDoc of one meeting whose text or title contains query as an exact term (50 per page). Needs one meeting.
+- name: offset
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Offset
+    zh_Hans: 偏移
+  human_description:
+    en_US: all_mentions only; next_offset from the previous page.
+    zh_Hans: all_mentions only; next_offset from the previous page.
+  llm_description: all_mentions only; next_offset from the previous page.
 - name: limit
   type: number
   required: false

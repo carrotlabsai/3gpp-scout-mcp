@@ -176,9 +176,10 @@ Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 | `glama.json` | Maintainer claim file for the Glama directory |
 | `SKILL.md` | Short agent skill that points at the hosted server |
 | `llms.txt` | Same facts in agent-readable form |
+| `llms-install.md` | Setup steps for agents that install servers from a repo (Cline) |
 | `.agents/plugins/marketplace.json` | Codex and ChatGPT desktop plugin marketplace |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace |
-| `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skill) |
+| `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skill); `assets/logo-400.png` is the 400x400 directory icon |
 | `hermes/` | Portable plugin for the Hermes Agent catalog (MCP server wiring and skill) |
 | `dify/` | Dify tool plugin source (API key) |
 | `lobehub/lhm.plugin.json` | LobeHub Market listing manifest (`lhm plugin publish`) |

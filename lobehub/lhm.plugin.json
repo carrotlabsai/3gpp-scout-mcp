@@ -1,0 +1,1763 @@
+{
+  "identifier": "carrotlabsai-3gpp-scout",
+  "name": "3GPP Scout",
+  "version": "1.3.1",
+  "author": "Carrot Labs AI, Inc.",
+  "authorUrl": "https://github.com/carrotlabsai",
+  "category": "developer",
+  "cloudEndpoint": "https://api.3gppscout.com/mcp/",
+  "homepage": "https://3gppscout.com/mcp/?src=lobehub",
+  "icon": "https://raw.githubusercontent.com/carrotlabsai/3gpp-scout-mcp/main/plugins/3gpp-scout/assets/logo.svg",
+  "description": "Hosted 3GPP MCP server: search 3GPP specifications (Rel-15 through Rel-21), TDocs, meeting decisions and company positions, with spec number, version and clause on every excerpt. OAuth sign-in with a free Scout account.",
+  "tags": [
+    "3gpp",
+    "5g",
+    "nr",
+    "lte",
+    "telecom",
+    "specifications",
+    "tdoc",
+    "hosted-mcp"
+  ],
+  "localizations": [
+    {
+      "locale": "zh-CN",
+      "name": "3GPP Scout 协议检索",
+      "description": "托管的 3GPP MCP 服务：检索 3GPP 规范（Rel-15 至 Rel-21）、TDoc、会议结论和公司立场，每条摘录附规范编号、版本和条款。使用免费 Scout 账号 OAuth 登录。",
+      "tags": [
+        "3GPP",
+        "5G",
+        "协议",
+        "规范",
+        "标准",
+        "提案",
+        "会议纪要",
+        "通信"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_specs",
+      "description": "Find the clauses that define a behavior, procedure, message, parameter or value in 3GPP specifications. Returns normative specs only by default (requirements, stage 2 architecture and stage 3 protocol), newest indexed version first, each with its role, release, clause, title and an excerpt. Conformance tests and study reports it leaves out are counted in left_out_by_role; set role to include them. Then call read_clause on the best hit. A result with page_url has a public Scout page for its spec on 3gppscout.com: link the spec name to page_url in your answer.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "The behavior or term in plain words, e.g. 'UE action on attach reject with cause #11' or 'SIB19 ephemeris'.",
+            "type": "string"
+          },
+          "role": {
+            "default": "governing",
+            "description": "'governing' (default: normative specs only), 'any', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.",
+            "type": "string"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this document, e.g. '24.501' or '38.901'."
+          },
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this series, e.g. '24' (NAS), '38' (NR radio), '23' (architecture)."
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept)."
+          },
+          "limit": {
+            "default": 6,
+            "description": "Results to return.",
+            "maximum": 15,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_clause",
+      "description": "Read one clause of a 3GPP specification: the newest indexed version by default, with its role, version, release, citation and official link. When later versions renumbered or removed the clause, it returns the newest version that has it, and note says where the clause is now. A call returns at most 2,000 words. When a clause is longer (truncated is set), call again with term to read the part around a word, value or cause number, e.g. term='#22'. Set list_subclauses to also get the clause's outline. Named parts such as '6.2.2 RRCReconfiguration' or '9.2.1.1.9.1 (1)' can be read directly: put the part's name after the clause number. A result with page_url has a public Scout page for its spec on 3gppscout.com: link the spec name to page_url in your answer.",
+      "inputSchema": {
+        "properties": {
+          "spec": {
+            "description": "Document number, e.g. '24.301', '38.331', '36.523-1'.",
+            "type": "string"
+          },
+          "clause": {
+            "description": "Clause number, e.g. '5.5.1.2.5', 'A.1', '6.3.2'. For a clause that holds named parts (TS 38.331 6.2.2 lists one per RRC message) add the part's name after the number: '6.2.2 RRCReconfiguration'.",
+            "type": "string"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read this release instead of the newest, e.g. 'Rel-17'."
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text."
+          },
+          "list_subclauses": {
+            "default": false,
+            "description": "Also list sub-clause numbers and titles.",
+            "type": "boolean"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated."
+          },
+          "window_words": {
+            "default": 600,
+            "description": "With term: words to return (100 to 2,000).",
+            "maximum": 2000,
+            "minimum": 100,
+            "type": "integer"
+          },
+          "occurrence": {
+            "default": 1,
+            "description": "With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "spec",
+          "clause"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "clause_history",
+      "description": "List every indexed version of one clause, newest first: release, version, title, length, whether its text changed from the version before (null when a table was not parsed in one of the two), and when that version was uploaded to the 3GPP archive. Use it to check later releases before answering, and to date when a behavior first appeared.",
+      "inputSchema": {
+        "properties": {
+          "spec": {
+            "description": "Document number, e.g. '24.501'.",
+            "type": "string"
+          },
+          "clause": {
+            "description": "Clause number, e.g. '5.5.1.2.5'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "spec",
+          "clause"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_conformance_tests",
+      "description": "Find conformance test cases (TS 31.12x, 34.xxx, 36.5xx, 38.5xx and others) that test one requirement clause. Returns each test case with the clauses it says it tests. Use only when the user asks how a requirement is tested; the requirement itself is in the clause you pass in.",
+      "inputSchema": {
+        "properties": {
+          "spec": {
+            "description": "The requirement's document, e.g. '24.301'.",
+            "type": "string"
+          },
+          "clause": {
+            "description": "The requirement clause, e.g. '5.5.1.2.5'.",
+            "type": "string"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional words to narrow the tests, e.g. 'cause #11'."
+          },
+          "limit": {
+            "default": 8,
+            "maximum": 15,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "spec",
+          "clause"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_reference",
+      "description": "Look up a NAS cause code, an RRC or NAS timer, an information element or message by name or number, e.g. '5GMM cause #7', 'T300', 'T3346', 'EMM cause 22', 'UE security capability IE', or a term, abbreviation or symbol a spec defines in its clause 3, e.g. 'IoT NTN TDD' or 'LP-WUS'. Returns the defining clause, its meaning, value or definition, and the release, from the newest indexed version. For a term defined differently across specs, it returns the distinct definitions, best first, with the other specs that give the same text. An RRC timer (TS 38.331, TS 36.331) comes with its start, stop and expiry, the values its IE fields allow and the clause its expiry points to; a timer name RRC and NAS both use gives one entry per spec, RRC first. ASN.1 type and constant names (SRS-PosResourceSet-r16, MeasConfig, id-MeasurementQuantities-Item), NGAP, XnAP, F1AP, NRPPa and LPP PDUs, AVPs and Diameter commands from any spec are matched ignoring case, hyphens and release suffix, and an ASN.1 entry's text is its assignment. A stage 1 requirement number such as 'R-5.17-004' or '[R.5.1-001] in TS 22.186' returns the requirement sentence with its spec, version and clause, one entry per spec that numbers it, voided ones marked with where they moved. When nothing defines the name, it returns the closest spec search results instead (answered_by 'search').",
+      "inputSchema": {
+        "properties": {
+          "q": {
+            "description": "The item as asked, e.g. '5GMM cause #78', 'T3512 default value' or 'what is IoT NTN TDD'.",
+            "type": "string"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Answer from this release, e.g. 'Rel-18'."
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_procedure",
+      "description": "Get a whole signaling procedure in one call instead of reading it clause by clause, e.g. '5GS initial registration', 'RRC connection establishment', 'MCPTT prearranged group call' or 'S6a attach'. Returns its steps in signaling order with the clause of each, the nodes that act, the messages each sends or receives, and short excerpts of each node's checks (the conditional 'shall' sentences); the messages in order with their direction and mandatory and conditional fields (from the NAS message table, the RRC ASN.1 or the Diameter command); every cause value, Diameter result code or SIP response the steps name, with its number and name; and the timers each step starts, stops or handles on expiry. A procedure with variants (initial or mobility registration) is narrowed to the one the name asks for and lists the others. Counts as one request. It returns no full clause text, only excerpts of at most 50 words and at most 2,000 words per call: read a step in full with read_clause and its clause.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "description": "The procedure, e.g. 'NAS registration', 'RRC connection establishment' or 'S6a attach'.",
+            "type": "string"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The spec that defines it, e.g. '24.501'. Omit to pick it from the name."
+          },
+          "clause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The procedure's clause, or up to 4 comma-separated clauses in order, e.g. '5.2.3.1,5.2.1.1'. Needs spec."
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Answer from this release, e.g. 'Rel-16'."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_meeting_documents",
+      "description": "Search 3GPP meeting contributions, CRs, way forwards, LSs and reports (TDocs) by topic, with optional working group, meeting, target spec, company and date filters. Returns one passage per TDoc with its meeting, agenda item, sources, register status and posted_at. Use for what is being proposed or changed, which the published specs do not show yet. Older TDocs (meetings before the text-indexed window: RAN1 to RAN3 since 2016, other groups since 2018) come back in catalog_only_results, matched by title, agenda title and abstract (titles naming only some of a long query's terms are marked as partial title matches): title and register metadata only, not text, so read one with get_tdoc before quoting it. For prior art before a date, set until. completeness names the meetings searched and says when part of the search did not finish: retry then before concluding that nothing exists. since and until filter on the meeting's start date, not on when a document was posted. For what was posted recently, set posted_since (register upload date); without a query it lists the newest uploads first. For every TDoc at one meeting that mentions a term (\"every RAN #114 TDoc that mentions WRC-27\"), set all_mentions with that meeting and the exact term as query: it scans every indexed passage and title of the meeting (also WRC 27 and WRC27) and returns the complete list, with scan naming the TDocs that have no searchable text yet. Page with offset=next_offset.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Topic or exact term, e.g. 'NTN uplink timing advance' or 'ta-CommonDrift'. Optional with posted_since or posted_until."
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Working groups, comma-separated, e.g. 'R1', 'R2,R3', 'S2', 'C1'."
+          },
+          "meeting": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting IDs, comma-separated, e.g. 'R2-135-bis'."
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Target spec of CRs, e.g. '38.331'."
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Source company, e.g. 'Nokia'."
+          },
+          "doc_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Comma-separated: contribution, pcr, cr, draft_cr, cr_pack, summary, way_forward, ls_in, ls_out, report, chair_notes, agenda, wid, sid, status_report, work_plan, draft_spec."
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting start date: meetings starting on or after YYYY-MM-DD. Not when a document was posted."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting start date: meetings starting on or before YYYY-MM-DD."
+          },
+          "posted_since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates."
+          },
+          "posted_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC)."
+          },
+          "limit": {
+            "default": 8,
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "all_mentions": {
+            "default": false,
+            "description": "List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "description": "all_mentions only: next_offset of the previous page.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_meeting_decisions",
+      "description": "List what one 3GPP meeting agreed, approved, endorsed or rejected (agreements, approved CRs, way forwards, LS outcomes), optionally only for a topic or agenda item. A group in place of a meeting ID (meeting='RAN1' or 'SA2') gives its latest meeting, and meeting_resolution says which. For what was decided recently across meetings, set recorded_since and leave meeting empty (every group) or give groups (meeting='RAN1,SA2'): decisions come newest first, each with its meeting_id, and meetings lists the meetings with how many each. agenda_items lists the agenda items that have decisions, with counts: pick one from it rather than trying agenda items one by one. When no decision matches the topic, the meeting's unfiltered list comes back instead, closest first, with topic_match.fallback and a message saying so. Each decision has recorded_at, when Scout recorded it; recorded_since keeps only those recorded since a date, for what was decided recently. A meeting's report is often posted weeks after the meeting. Check meeting_status first: in_session, awaiting_reports (final chair notes or report not read yet) or not_started mean the list holds only what is recorded so far, not the meeting's outcome; closed means its records were read. An ended meeting with nothing recorded yet has a message on what is processed and whether 3GPP has posted outcomes, and check_back_after, when to ask again; an empty list then is not evidence that nothing was agreed. completeness says in one line how complete the list is: coverage.pending names decision sources not processed yet (they can add decisions), coverage.unavailable those with no file Scout can read (none posted, or unreadable), unconfirmed summary records are left out, and register_only decisions carry the register's outcome without recorded text. Find meeting IDs with find_meetings. A meeting with page_url has a public Scout page on 3gppscout.com (preview, agreements and summary): link the meeting name to page_url in your answer.",
+      "inputSchema": {
+        "properties": {
+          "meeting": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting ID, e.g. 'R1-126' or 'R2-135-bis', or a group such as 'RAN1' or 'SA2' for its latest meeting. With recorded_since, groups (comma-separated) give their recent meetings together, and no meeting gives every group."
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Topic, matched by meaning and exact identifiers, e.g. 'NTN timing advance'. Needs one meeting."
+          },
+          "agenda_item": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Agenda items, comma-separated; '10.7' also matches 10.7.1. Needs one meeting."
+          },
+          "decision_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Comma-separated decision types, e.g. 'agreement,approved_cr'. Default: every type; noted only with a topic or agenda_item."
+          },
+          "recorded_since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Decisions Scout recorded on or after YYYY-MM-DD (UTC). Without a meeting ID, lists them across recent meetings."
+          },
+          "recorded_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Decisions Scout recorded on or before YYYY-MM-DD (UTC)."
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_meetings",
+      "description": "List 3GPP working group meetings by group and date, with meeting IDs, places, dates, state and how much of the register Scout holds (coverage: full_register; catalog when it holds the whole register by title and metadata only, for meetings before the text-indexed window (RAN1 to RAN3 since 2016, other groups since 2018); partial when Scout holds only TDocs read one by one, none when tdoc_count is 0; official_list or calendar_only when it has only 3GPP's list or dates). since and until filter on the meeting's start date; with since, the meetings nearest to it come first. For what happened recently, set since a few weeks back: a meeting that ended last week started earlier. For what was posted or decided recently, whatever the meeting's dates, use posted_since on search_meeting_documents and recorded_since on get_meeting_decisions. A meeting with page_url has a public Scout page on 3gppscout.com (preview, agreements and summary): link the meeting name to page_url in your answer.",
+      "inputSchema": {
+        "properties": {
+          "group": {
+            "description": "Groups, comma-separated, e.g. 'R1', 'RAN2', 'S2', 'C1'.",
+            "type": "string"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting start date: meetings starting on or after YYYY-MM-DD."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting start date: meetings starting on or before YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "group"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_tdoc",
+      "description": "Get one TDoc by number: title, sources, meeting, agenda item, register status and decision, revision links (is_revision_of, revised_to) and merges (merged_into, merged_from), and its quoted proposals, observations and agreements.",
+      "inputSchema": {
+        "properties": {
+          "tdoc": {
+            "description": "TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tdoc"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "company_positions",
+      "description": "Find which companies proposed, supported or opposed something in 3GPP meetings, quoted from their TDocs. Filter by companies, working group, meeting or stance.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "What to find, e.g. 'common TA drift' or 'AI/ML beam management'.",
+            "type": "string"
+          },
+          "companies": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only these companies."
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Working group, e.g. 'R1'."
+          },
+          "meeting": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting ID, e.g. 'R1-126'."
+          },
+          "stance": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "proposes",
+                    "supports",
+                    "opposes",
+                    "prefers_alternative",
+                    "raises_concern",
+                    "requests_clarification",
+                    "observes"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only these stances."
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 30,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_trends",
+      "description": "Rank work items, topics, specs, companies, working groups or releases at a 3GPP meeting or plenary cycle by their share of the meeting's contributions and how it moved against the same group's previous four meetings. Each item has share (per 1,000 contributions; companies credited 1/n per co-signed TDoc), growth_pct with a 90% interval (growth_pct_low, growth_pct_high), p_up (the chance the share really rose), a derived hint (breakout, rising, cooling, ended) with its reason, and the top companies. sort='growth_low' (default) lists only subjects whose lower bound is above zero and whose baseline expected at least one contribution; topics named after agenda headings (Others, New Study/Work Item Descriptions, LS and CR items) are left out; sort='share' gives the top subjects; hint='cooling' the falling ones. windows give each meeting's status: live or provisional figures can still change, final ones will not. Say that the figures describe the meeting and are not a forecast, give the interval with any growth figure, and cite TDocs from get_trend or search_meeting_documents rather than the numbers alone. Needs a paid plan or pay as you go; counts as one request.",
+      "inputSchema": {
+        "properties": {
+          "entity": {
+            "description": "What to rank.",
+            "enum": [
+              "work_item",
+              "topic",
+              "spec",
+              "company",
+              "group",
+              "release"
+            ],
+            "type": "string"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Groups, comma-separated, e.g. 'R1' or 'R1,R2'. Omit for every group."
+          },
+          "meeting": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting ID, e.g. 'R1-127'. Omit for each group's latest meeting."
+          },
+          "cycle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Plenary cycle, e.g. 'RP-114': the TSG's working group meetings pooled up to that plenary."
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "enum": [
+                  "growth_low",
+                  "share",
+                  "growth_pct",
+                  "p_up",
+                  "contributions",
+                  "companies_new",
+                  "significance"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "growth_low: rising, lower bound above zero (the default). share: the top subjects (the default with hint)."
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only these hints, comma-separated: breakout, rising, cooling, ended."
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only subjects this company group contributed to, e.g. 'huawei'."
+          },
+          "min_p_up": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only subjects at least this likely to have risen, e.g. 0.9."
+          },
+          "min_contributions": {
+            "default": 8,
+            "description": "Smallest count at the meeting.",
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "include_procedural": {
+            "default": false,
+            "description": "Include maintenance, general and other catch-all agenda items.",
+            "type": "boolean"
+          },
+          "include_agenda_headings": {
+            "default": false,
+            "description": "Include topics named after agenda headings rather than subjects: Others, Enhancements, New Study/Work Item Descriptions, LS and CR items.",
+            "type": "boolean"
+          },
+          "min_expected": {
+            "anyOf": [
+              {
+                "maximum": 100000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only subjects whose baseline predicted at least this many contributions at the meeting. Defaults to 1 for the rising list; 0 turns it off."
+          },
+          "status": {
+            "default": "any",
+            "description": "'final' skips meetings whose figures can still change.",
+            "enum": [
+              "any",
+              "final"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "next_cursor from a previous call."
+          }
+        },
+        "required": [
+          "entity"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_trend",
+      "description": "One work item, topic, spec, company, working group or release, meeting by meeting: its share, growth_pct with its 90% interval, p_up and hint at each meeting, per group (a TSG such as RAN gives its plenary cycles). For work items, specs and releases, evidence holds up to 5 contributing TDocs of each group's latest meeting; for topics and companies, find them with search_meeting_documents. Cite TDocs when you describe the trend. Figures describe each meeting against the previous four and are not a forecast; hints stay provisional until a meeting is final. IDs come from find_trends. Needs a paid plan or pay as you go; counts as one request.",
+      "inputSchema": {
+        "properties": {
+          "entity": {
+            "description": "The subject's type.",
+            "enum": [
+              "work_item",
+              "topic",
+              "spec",
+              "company",
+              "group",
+              "release"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "The subject's id from find_trends, e.g. 'NR_NTN_Ph3', 'R1:ai-ml-csi', 'huawei', '38.331'.",
+            "type": "string"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only these groups, comma-separated, e.g. 'R1' or 'RAN'."
+          },
+          "meetings": {
+            "default": 8,
+            "description": "Meetings per group, newest first.",
+            "maximum": 40,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "evidence": {
+            "default": true,
+            "description": "Include contributing TDocs for each group's latest meeting.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entity",
+          "id"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_simulation_results",
+      "description": "Find the simulation results companies reported in RAN1 contributions for an agenda item or topic: which companies reported what gain or value, for which proposal, against which baseline. Results are grouped by company; each has the value, unit, metric, the TDoc, its official_url, the location (clause, table or figure) and a verbatim quote. Baseline, scenario, assumptions and channel model are under context: they come from the document and may be incomplete, so check the TDoc before relying on them. Values read from a figure carry read_from_figure. coverage lists the meetings included. Give agenda_item or topic.",
+      "inputSchema": {
+        "properties": {
+          "agenda_item": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "RAN1 agenda items, comma-separated, e.g. '10.3.1'; '10.5' also matches 10.5.x."
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Words that must all match, e.g. 'LDPC base graph' or 'near-field'. Put OR between alternatives."
+          },
+          "meeting": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Meeting IDs, comma-separated, e.g. 'R1-126,R1-126-bis'."
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only results reported by this company, e.g. 'Ericsson'."
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Words the metric must contain, e.g. 'SNR gain', 'throughput', 'BLER'."
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Words the baseline must contain, e.g. 'BG1' or 'Type I'."
+          },
+          "source": {
+            "default": "all",
+            "description": "'text' (text and tables), 'figures' (values read from figures), or 'all'.",
+            "enum": [
+              "all",
+              "text",
+              "figures"
+            ],
+            "type": "string"
+          },
+          "comparisons_only": {
+            "default": false,
+            "description": "Only gains or losses against a baseline.",
+            "type": "boolean"
+          },
+          "per_company": {
+            "default": 3,
+            "description": "Results per company.",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_companies": {
+            "default": 15,
+            "description": "Companies to return, most results first; the rest are counted in more_companies.",
+            "maximum": 40,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_signaling_trace",
+      "description": "Check a 5G or 4G signaling trace against the 3GPP specs. Pass a pasted message flow in flow (the tshark -V or Wireshark text view, tshark -T json, the Wireshark packet list, or a ladder with one message per line such as 'UE -> AMF: Registration request'), or a pcap or pcapng capture base64-encoded in capture_base64 (at most 5 MB). With a terminal and tshark, the output of 'tshark -r trace.pcap -V' can go in flow. Returns the call-flow ladder as text and Mermaid, the procedures found with their outcome, and findings (error, warning or info) on message order, mandatory fields, cause and result codes and timers, each with its spec, version, clause and a short quote. Covers 5GS registration with authentication and security mode control, PDU session establishment, NAS integrity protection, NGAP responses and S6a attach (AIR, ULR). Subscriber identities are masked and the input is not stored. Counts as one request.",
+      "inputSchema": {
+        "properties": {
+          "flow": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A pasted message flow: tshark text or JSON, a packet list, or a ladder."
+          },
+          "capture_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A pcap or pcapng capture, base64-encoded, at most 5 MB before encoding."
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Check against this release, e.g. 'Rel-17'. Omit for the newest indexed version."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "run_core_test",
+      "description": "Run a core-network test scenario on an Open5GS 5G core with a UERANSIM gNB and UE (or, for S6a, the Open5GS HSS) and get the decoded trace checked against the 3GPP specs. Pick a scenario and one value per parameter from this fixed list (omitted parameters take the first value):\n- registration (Registration and PDU session): integrity: NIA2, NIA1, NIA3; deregistration: normal, switch_off, none\n- registration_reject (Registration reject): cause: unknown_subscriber, no_allowed_slice, security_capabilities_mismatch\n- authentication_failure (Authentication failure): fault: mac_failure, synch_failure, separation_bit\n- pdu_session_reject (PDU session reject): fault: dnn_not_subscribed, dnn_unknown_to_smf, pdu_type_not_allowed, smf_unreachable\n- nf_failure (Network function failure): nf: smf, upf, nrf, amf; how: crash, graceful\n- nas_timer_expiry (NAS timer expiry): timer: t3510, t3580\n- s6a_hss (S6a with the HSS): case: success, unknown_imsi, no_eps_subscription, rat_not_allowed\nReturns what ran, what the spec expects for that case (spec and clause), the 5GMM, 5GSM or Diameter causes the core sent, network function log highlights, the call-flow ladder as text and Mermaid, and findings on order, mandatory fields, causes and timers with clause and quote. The core is open source, so where it departs from the spec the findings say so. run.trace.download is the pcap path on the REST API. Omit scenario to get the catalog with descriptions. A live run that is still going comes back with run.status queued or running: call again with its run_id for the result. Counts as one request.",
+      "inputSchema": {
+        "properties": {
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Scenario id, e.g. 'registration_reject'. Omit to list scenarios."
+          },
+          "params": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One value per parameter, e.g. {\"cause\": \"no_allowed_slice\"}."
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Check against this release, e.g. 'Rel-17'. Omit for the newest indexed version."
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fetch this earlier run instead of starting one, e.g. a live run that came back still running."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "explore_structure",
+      "description": "Get the fields of a 3GPP message, IE or data type as a tree, for one release: each field's type, range or size, presence (M, O, C with the condition text) and defining clause, with spec and version. Covers NR and LTE RRC messages and IEs (TS 38.331, TS 36.331, from the ASN.1), 5GS and EPS NAS messages and IEs (TS 24.501, TS 24.301, IEs from their octet diagrams), SGsAP messages and IEs (TS 29.118), NGAP, XnAP, F1AP, E1AP, S1AP, X2AP, NRPPa and LPPa messages and IEs (TS 38.413, 38.423, 38.473, 37.483, 36.413, 36.423, 38.455, 36.455, from the tabular definitions with criticality), GTPv2-C and PFCP messages and grouped IEs (TS 29.274, TS 29.244, with IE type values, instances and PFCP interfaces; single IEs from their octet layouts), Diameter commands and AVPs (e.g. ULR in TS 29.272) and SBI data types (TS 29.5xx). compare adds the fields added, removed and changed against another release. export adds the structure as code: asn1 or ccf as the spec writes it, or a generated c struct, python dataclass or json_schema with every field commented with spec, version and clause. A table Scout cannot read comes back unparsed with the clause text instead of guessed fields. For what a field means in a procedure, read its clause with read_clause. Counts as one request.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Message, IE, command, AVP or data type, e.g. 'RRCReconfiguration', 'REGISTRATION REQUEST', 'SGsAP-PAGING-REQUEST', 'INITIAL UE MESSAGE', 'Create Session Request', 'ULR', 'SmContextCreateData'."
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The spec, e.g. '38.331'. Omit to pick it from the name."
+          },
+          "clause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A clause instead of name, e.g. '9.11.3.7'. Needs spec."
+          },
+          "family": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rrc",
+                  "nas",
+                  "diameter",
+                  "sbi",
+                  "ran",
+                  "tlv"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Narrow the search to one family; nas includes SGsAP (TS 29.118); ran is NGAP, XnAP, F1AP, E1AP, S1AP, X2AP, NRPPa and LPPa; tlv is GTPv2-C and PFCP."
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read this release, e.g. 'Rel-17'. Omit for the newest indexed version."
+          },
+          "compare": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Also list changes against this release, e.g. 'Rel-17'."
+          },
+          "export": {
+            "anyOf": [
+              {
+                "enum": [
+                  "asn1",
+                  "ccf",
+                  "c",
+                  "python",
+                  "json_schema"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Also return the structure as code in this format."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "explore_formula",
+      "description": "Open a formula from a 3GPP clause, checked against the indexed clause text: the formula as the spec writes it, every symbol with the clause's definition, unit and allowed values or range (and whether that range comes from the spec), and one worked example. Pass values to compute the user's case, e.g. {\"F\": 1.6, \"D\": 0.3}; the symbol ids are in the result. Formulas: 'nr_max_data_rate' (TS 38.306 clause 4.1.2, approximate maximum NR data rate), 'uma_los_pathloss' and 'uma_nlos_pathloss' (TR 38.901 clause 7.4.1, UMa pathloss with the breakpoint distance), 'ota_min_range_length' (TS 37.544 clause A.3.3, the minimum range length or far-field distance for OTA test systems). For other formulas read the clause with read_clause. Counts as one request.",
+      "inputSchema": {
+        "properties": {
+          "formula": {
+            "anyOf": [
+              {
+                "enum": [
+                  "nr_max_data_rate",
+                  "uma_los_pathloss",
+                  "uma_nlos_pathloss",
+                  "ota_min_range_length"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The formula to open."
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The spec instead of formula, e.g. '37.544'."
+          },
+          "clause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The clause with spec, e.g. 'A.3.3'."
+          },
+          "values": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Values for the worked example by symbol id, e.g. {\"F\": 1.6}."
+          },
+          "release": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Check against this release, e.g. 'Rel-18'. Omit for the newest indexed version."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_topics_to_follow",
+      "description": "Suggest specs, work items or meetings matching a topic the user wants to follow. Does not create anything.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "title": "Query",
+            "description": "What to follow in plain words: a topic ('NTN timing advance'), a company ('Ericsson'), a spec ('TS 38.331'), a meeting ('RAN1 #127'), or a mix ('Qualcomm AI/ML in RAN1')."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_followed_topics",
+      "description": "List topics the signed-in user follows.",
+      "inputSchema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "follow_topic",
+      "description": "Follow a topic for the signed-in user. Saves it to their Scout account and may send them email digests. Call only after the user confirms the targets.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "What the user asked to follow."
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label",
+            "description": "User-facing name. Defaults to the query."
+          },
+          "targets": {
+            "anyOf": [
+              {
+                "items": {
+                  "properties": {
+                    "target_type": {
+                      "type": "string",
+                      "enum": [
+                        "topic",
+                        "work_item",
+                        "spec",
+                        "org",
+                        "meeting",
+                        "meeting_group"
+                      ],
+                      "title": "Target Type"
+                    },
+                    "target_id": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "title": "Target Id",
+                      "description": "topic_id, work item code, spec number ('38.331'), org_id, meeting ID ('R1-127') or group ('R1')."
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "title": "Label",
+                      "default": ""
+                    },
+                    "included": {
+                      "type": "boolean",
+                      "title": "Included",
+                      "default": true
+                    },
+                    "resolved_by": {
+                      "type": "string",
+                      "enum": [
+                        "resolver",
+                        "user"
+                      ],
+                      "title": "Resolved By",
+                      "default": "resolver"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "target_type",
+                    "target_id"
+                  ],
+                  "title": "TargetIn"
+                },
+                "type": "array",
+                "maxItems": 25
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targets",
+            "description": "The confirmed targets, usually from POST /follows/resolve after the user reviewed them."
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "default",
+              "email",
+              "dashboard"
+            ],
+            "title": "Delivery",
+            "default": "default"
+          },
+          "created_via": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "chat_tool",
+                  "suggestion",
+                  "api",
+                  "mcp",
+                  "page"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created Via"
+          },
+          "source_thread_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Thread Id"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed",
+            "description": "Set true only after the user saw the label and targets. Without it, or without targets or a phrase, the response is 409 confirmation_required with the resolution to show.",
+            "default": false
+          },
+          "phrase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phrase",
+            "description": "Follow this phrase by meaning, with or without targets. Defaults to the query when it names a subject (not only a spec, meeting or company). Send an empty string to follow the targets only."
+          },
+          "keep_broad": {
+            "type": "boolean",
+            "title": "Keep Broad",
+            "description": "Keep a phrase Scout found too broad (409 phrase_too_broad). The follow is then page only: its updates show on the Following page and it sends no email.",
+            "default": false
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    {
+      "name": "unfollow_topic",
+      "description": "Stop following a topic and delete it from the user's account. Cannot be undone.",
+      "inputSchema": {
+        "properties": {
+          "follow_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Follow Id"
+          }
+        },
+        "required": [
+          "follow_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_followed_topic",
+      "description": "Change a followed topic's name, targets or digest settings. Overwrites the previous settings.",
+      "inputSchema": {
+        "properties": {
+          "follow_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Follow Id"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "targets": {
+            "anyOf": [
+              {
+                "items": {
+                  "properties": {
+                    "target_type": {
+                      "type": "string",
+                      "enum": [
+                        "topic",
+                        "work_item",
+                        "spec",
+                        "org",
+                        "meeting",
+                        "meeting_group"
+                      ],
+                      "title": "Target Type"
+                    },
+                    "target_id": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "title": "Target Id",
+                      "description": "topic_id, work item code, spec number ('38.331'), org_id, meeting ID ('R1-127') or group ('R1')."
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "title": "Label",
+                      "default": ""
+                    },
+                    "included": {
+                      "type": "boolean",
+                      "title": "Included",
+                      "default": true
+                    },
+                    "resolved_by": {
+                      "type": "string",
+                      "enum": [
+                        "resolver",
+                        "user"
+                      ],
+                      "title": "Resolved By",
+                      "default": "resolver"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "target_type",
+                    "target_id"
+                  ],
+                  "title": "TargetIn"
+                },
+                "type": "array",
+                "maxItems": 25
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targets"
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "email",
+                  "dashboard"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "paused"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "phrase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phrase",
+            "description": "A new phrase to follow by meaning. Scout writes what it means again."
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1200,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Your own wording of what the phrase means. Matching uses it from now on."
+          },
+          "excludes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Excludes",
+            "description": "What is close to the phrase but not covered, in one sentence."
+          },
+          "keep_broad": {
+            "type": "boolean",
+            "title": "Keep Broad",
+            "description": "Keep a new phrase Scout found too broad; the follow becomes page only.",
+            "default": false
+          }
+        },
+        "required": [
+          "follow_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_followed_topic_updates",
+      "description": "Get recent changes for one followed topic, led by a short brief with sources: what was agreed, what is still open and who proposed what. One call covers the whole topic.",
+      "inputSchema": {
+        "properties": {
+          "follow_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Follow Id"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since",
+            "description": "Only updates that happened at or after this time."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Offset",
+            "default": 0
+          }
+        },
+        "required": [
+          "follow_id"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

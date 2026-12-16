@@ -29,7 +29,7 @@ hermes mcp add 3gpp-scout --url https://api.3gppscout.com/mcp/ --auth oauth
 
 - One hosted server: `https://api.3gppscout.com/mcp/` (Streamable HTTP, OAuth 2.1 with PKCE and dynamic client registration). Hermes stores and refreshes the token.
 - Your questions and tool arguments go to api.3gppscout.com. Nothing runs locally: no Python, shell commands, background processes, files written or telemetry.
-- Most tools only read. Four tools change your own Scout account's follows (`follow_topic`, `update_followed_topic`, `unfollow_topic`, `follow_patent`). The server is declared `trust: untrusted`, so Hermes asks before those calls.
+- Most tools only read. A few tools change your own Scout account's follows (such as `follow_topic` and `unfollow_topic`). The server is declared `trust: untrusted`, so Hermes asks before every write-capable call.
 - Calls count against your Scout account's monthly request limit. Nothing is sold inside the plugin.
 
 ## 中文说明

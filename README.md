@@ -181,6 +181,7 @@ Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 | `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skill) |
 | `hermes/` | Portable plugin for the Hermes Agent catalog (MCP server wiring and skill) |
 | `dify/` | Dify tool plugin source (API key) |
+| `lobehub/lhm.plugin.json` | LobeHub Market listing manifest (`lhm plugin publish`) |
 | `docs/claude-code-directory-submission.md` | Anthropic directory submission packet for Claude Code |
 
 `server.json` is discovery metadata. It does not contain credentials, prompts, or the search implementation. Do not open issues asking for the private monorepo or a self-host package. That is not what this repo is.

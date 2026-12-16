@@ -30,7 +30,6 @@
     "com.nousresearch.hermes": {
       "servers": {
         "3gpp-scout": {
-          "auth": "oauth",
           "trust": "untrusted",
           "timeout": 120
         }

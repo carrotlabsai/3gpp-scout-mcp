@@ -107,9 +107,9 @@ parameters:
     en_US: Posted since
     zh_Hans: 上传起始日期
   human_description:
-    en_US: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC).
-    zh_Hans: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC).
-  llm_description: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC).
+    en_US: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates.
+    zh_Hans: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates.
+  llm_description: TDocs uploaded to the 3GPP register on or after YYYY-MM-DD (UTC), whatever the meeting's dates.
 - name: posted_until
   type: string
   required: false
@@ -121,28 +121,6 @@ parameters:
     en_US: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
     zh_Hans: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
   llm_description: TDocs uploaded to the 3GPP register on or before YYYY-MM-DD (UTC).
-- name: all_mentions
-  type: boolean
-  required: false
-  form: llm
-  label:
-    en_US: All mentions
-    zh_Hans: 全部提及
-  human_description:
-    en_US: List every TDoc of one meeting whose text or title contains query as an exact term (50 per page). Needs one meeting.
-    zh_Hans: List every TDoc of one meeting whose text or title contains query as an exact term (50 per page). Needs one meeting.
-  llm_description: List every TDoc of one meeting whose text or title contains query as an exact term (50 per page). Needs one meeting.
-- name: offset
-  type: number
-  required: false
-  form: llm
-  label:
-    en_US: Offset
-    zh_Hans: 偏移
-  human_description:
-    en_US: all_mentions only; next_offset from the previous page.
-    zh_Hans: all_mentions only; next_offset from the previous page.
-  llm_description: all_mentions only; next_offset from the previous page.
 - name: limit
   type: number
   required: false
@@ -154,6 +132,28 @@ parameters:
     en_US: Results to return (default 8).
     zh_Hans: Results to return (default 8).
   llm_description: Results to return (default 8).
+- name: all_mentions
+  type: boolean
+  required: false
+  form: llm
+  label:
+    en_US: All mentions
+    zh_Hans: 全部提及
+  human_description:
+    en_US: List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.
+    zh_Hans: List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.
+  llm_description: List every TDoc of one meeting whose text or title contains query as an exact term, 50 per page, instead of the top ranked passages. Needs one meeting.
+- name: offset
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Offset
+    zh_Hans: 偏移量
+  human_description:
+    en_US: 'all_mentions only: next_offset of the previous page.'
+    zh_Hans: 'all_mentions only: next_offset of the previous page.'
+  llm_description: 'all_mentions only: next_offset of the previous page.'
 extra:
   python:
     source: tools/search_meeting_documents.py

@@ -21,6 +21,17 @@ parameters:
     en_US: 'The behavior or term in plain words, e.g. ''UE action on attach reject with cause #11'' or ''SIB19 ephemeris''.'
     zh_Hans: 'The behavior or term in plain words, e.g. ''UE action on attach reject with cause #11'' or ''SIB19 ephemeris''.'
   llm_description: 'The behavior or term in plain words, e.g. ''UE action on attach reject with cause #11'' or ''SIB19 ephemeris''.'
+- name: role
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Role
+    zh_Hans: 规范类型
+  human_description:
+    en_US: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
+    zh_Hans: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
+  llm_description: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
 - name: spec
   type: string
   required: false
@@ -54,17 +65,6 @@ parameters:
     en_US: Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept).
     zh_Hans: Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept).
   llm_description: Only this release, e.g. 'Rel-18' (or '18'). Omit to search every indexed release (newest kept).
-- name: role
-  type: string
-  required: false
-  form: llm
-  label:
-    en_US: Role
-    zh_Hans: 规范类型
-  human_description:
-    en_US: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
-    zh_Hans: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
-  llm_description: '''governing'' (default: normative specs only), ''any'', or comma-separated roles: requirement, architecture, protocol, conformance_test, study_report.'
 - name: limit
   type: number
   required: false

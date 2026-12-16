@@ -54,17 +54,6 @@ parameters:
     en_US: Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text.
     zh_Hans: Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text.
   llm_description: Read this exact version when the user names one, e.g. '19.2.1'. When Scout does not index it, the result is the nearest indexed version of that release, and note says whether the version asked for has the same text.
-- name: term
-  type: string
-  required: false
-  form: llm
-  label:
-    en_US: Term
-    zh_Hans: 关键词
-  human_description:
-    en_US: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
-    zh_Hans: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
-  llm_description: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
 - name: list_subclauses
   type: boolean
   required: false
@@ -76,6 +65,39 @@ parameters:
     en_US: Also list sub-clause numbers and titles.
     zh_Hans: Also list sub-clause numbers and titles.
   llm_description: Also list sub-clause numbers and titles.
+- name: term
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Term
+    zh_Hans: 关键词
+  human_description:
+    en_US: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
+    zh_Hans: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
+  llm_description: Read the part of a long clause around this word, value or phrase (case-insensitive, whole words), e.g. '#22' or 'T3346'. Use after a read says truncated.
+- name: window_words
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Window words
+    zh_Hans: 上下文字数
+  human_description:
+    en_US: 'With term: words to return (100 to 2,000).'
+    zh_Hans: 'With term: words to return (100 to 2,000).'
+  llm_description: 'With term: words to return (100 to 2,000).'
+- name: occurrence
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Occurrence
+    zh_Hans: 第几处匹配
+  human_description:
+    en_US: 'With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.'
+    zh_Hans: 'With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.'
+  llm_description: 'With term: which occurrence of the term to center on. match_count and match_positions in the result say how many there are.'
 extra:
   python:
     source: tools/read_clause.py

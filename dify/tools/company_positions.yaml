@@ -62,9 +62,9 @@ parameters:
     en_US: Stance
     zh_Hans: 立场
   human_description:
-    en_US: 'Comma-separated stances: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
-    zh_Hans: 'Comma-separated stances: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
-  llm_description: 'Comma-separated stances: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
+    en_US: 'Only these stances, comma-separated: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
+    zh_Hans: 'Only these stances, comma-separated: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
+  llm_description: 'Only these stances, comma-separated: proposes, supports, opposes, prefers_alternative, raises_concern, requests_clarification, observes.'
 - name: limit
   type: number
   required: false

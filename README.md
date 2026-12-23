@@ -146,7 +146,7 @@ REST with an API key (same corpus): [api.3gppscout.com/docs](https://api.3gppsco
 
 ## Free prompts
 
-Seven prompts for common 3GPP jobs, such as checking a signaling trace or comparing two releases: [3gppscout.com/prompts](https://3gppscout.com/prompts/?src=github). The plugin includes them as skills.
+Six prompts for common 3GPP jobs, such as checking a signaling trace or comparing two releases: [3gppscout.com/prompts](https://3gppscout.com/prompts/?src=github). The plugin includes them as skills.
 
 ## FAQ
 

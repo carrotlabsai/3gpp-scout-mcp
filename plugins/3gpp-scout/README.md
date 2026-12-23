@@ -25,7 +25,7 @@ Sign in with your Scout account when Claude Code opens the browser. Purchases ar
 
 - Remote MCP server at `https://api.3gppscout.com/mcp/` (Streamable HTTP, OAuth 2.1)
 - A skill that tells Claude how to search specs, read clauses, check meeting decisions, see what is rising at a meeting (paid Scout plans) and confirm follows before saving
-- Seven task skills, each a prompt you can also [copy from our site](https://3gppscout.com/prompts/):
+- Six task skills, each a prompt you can also [copy from our site](https://3gppscout.com/prompts/):
 
 | Skill | What you get |
 |---|---|
@@ -34,7 +34,6 @@ Sign in with your Scout account when Claude Code opens the browser. Purchases ar
 | `compare-releases` | What changed between two releases, who must change, and what can break |
 | `brief-meeting-topic` | What was agreed, what is open, and where companies stand |
 | `map-requirements` | A status, a clause and a quote for each requirement |
-| `search-prior-art` | 3GPP documents that described a feature before a date |
 | `match-simulation-setup` | Your setup next to the agreed assumptions and reported results |
 
 ## Example prompts

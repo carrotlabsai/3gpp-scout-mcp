@@ -9,7 +9,7 @@ Start with a first pass of at most 20 Scout requests, unless I ask for the full 
 - Find the meeting. If I name none, use the latest one that has taken place. Get its recorded decisions on this topic, by topic and by agenda item. If Scout holds none, or only part of them, use a few requests on papers from a later meeting that list the agreements.
 - Search for the topic once or twice, then read the papers that tell you most: approved documents, the moderator's or rapporteur's summary, and papers from different companies.
 - Answer in the format below, under the heading "First pass, partial". Say how many requests you used.
-- Mark an agreement "confirmed" only if you read its recorded decision or the approved document itself. Mark every other agreement "not confirmed". A company's position is not an agreement.
+- Mark an agreement "confirmed" only if you read its recorded decision or the approved document itself. Mark every other agreement "not confirmed". A company's position, a proposal or a moderator's summary is not an agreement.
 - Do not call a point open in a first pass. Use the heading "No agreement found yet" instead of what is still open, and say that an agreement may exist.
 - Say how many papers you found but did not open, and name the companies they are from.
 - End by asking whether to go deeper, and say that the full brief takes about 100 more requests.

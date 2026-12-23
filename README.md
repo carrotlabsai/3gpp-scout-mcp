@@ -123,8 +123,6 @@ Add `https://api.3gppscout.com/mcp/` under Tools, MCP, or use the tool plugin in
 
 Ask your agent to call `read_clause` with `spec=38.331`, `clause=5.3.5.3` and `release=Rel-18`. You should get the clause text with its version and a link to the official 3GPP source. Do not list the entire corpus as a health check.
 
-Setup prompt for agents: [api.3gppscout.com/agent-setup/prompt.md](https://api.3gppscout.com/agent-setup/prompt.md)
-
 ## MCP tools
 
 The live server lists 24 tools to every Scout account. 3 change the topics you follow; the others only read, check or return a test run. The two Trends tools need a paid Scout plan or pay as you go. Names are the exact strings your client sees.

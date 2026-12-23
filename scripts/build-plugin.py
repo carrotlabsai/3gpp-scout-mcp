@@ -9,6 +9,15 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1] / "plugins" / "3gpp-scout"
+# OpenAI's portal refuses a ZIP without this block (mcp_auth_incomplete), but the Agent Plugins 1.0.0 MCP
+# schema allows no extra server fields, so it goes into the ZIP only and not into the files other clients read.
+# https://developers.openai.com/plugins/deploy/submission, "Configure authentication for submission"
+OPENAI_AUTH = {
+    "type": "oauth",
+    "authorizationUrl": "https://api.3gppscout.com/mcp/authorize",
+    "tokenUrl": "https://api.3gppscout.com/mcp/token",
+    "client": {"mode": "cimd"},
+}
 CATEGORIES = {
     "Productivity", "Creativity", "Developer Tools", "Business & Operations", "Data & Analytics",
     "Communication", "Education & Research", "Security", "Finance", "Healthcare", "Travel",
@@ -78,6 +87,11 @@ def build(output):
         for path in paths:
             assert not path.is_symlink() and path.resolve().is_relative_to(ROOT.resolve())
             text = path.read_text()
+            if path.name in ("mcp.json", ".mcp.json"):
+                config = json.loads(text)
+                for server in config["mcpServers"].values():
+                    server["extensions"] = {"com.openai": {"auth": OPENAI_AUTH}}
+                text = json.dumps(config, indent=2) + "\n"
             assert not re.search(r'"(?:test_credentials|reviewer_instructions|client_secret|api_key|password)"\s*:', text)
             info = zipfile.ZipInfo(path.relative_to(ROOT).as_posix(), (2026, 10, 7, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED

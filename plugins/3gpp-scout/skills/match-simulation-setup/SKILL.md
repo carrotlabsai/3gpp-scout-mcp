@@ -12,6 +12,6 @@ Compare my simulation setup with what 3GPP agreed and what companies reported, u
 5. Compare results only when metric, baseline and scenario match. If they do not, say what differs.
 
 Answer with:
-- a table of parameters: mine, agreed value, source, same or different
+- a table of parameters: mine, agreed value, source, and same, different or not given
 - a table of reported results: company, value, setup, TDoc
 - the differences most likely to explain a gap, largest effect first. Mark these as your judgment.

@@ -21,6 +21,39 @@ parameters:
     en_US: TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).
     zh_Hans: TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).
   llm_description: TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).
+- name: section
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Section
+    zh_Hans: Section
+  human_description:
+    en_US: 'Read this section with its subsections: a name from text.outline, a number (''9.6.2'') or words of its heading (''LP-WUS operation in CONNECTED modes'').'
+    zh_Hans: 'Read this section with its subsections: a name from text.outline, a number (''9.6.2'') or words of its heading (''LP-WUS operation in CONNECTED modes'').'
+  llm_description: 'Read this section with its subsections: a name from text.outline, a number (''9.6.2'') or words of its heading (''LP-WUS operation in CONNECTED modes'').'
+- name: find
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Find
+    zh_Hans: Find
+  human_description:
+    en_US: Read the part of the paper about this topic, e.g. 'LP-WUS agreements', a parameter or a TDoc number. Returns the best matching section and lists the others in find.sections. With section, searches only that section.
+    zh_Hans: Read the part of the paper about this topic, e.g. 'LP-WUS agreements', a parameter or a TDoc number. Returns the best matching section and lists the others in find.sections. With section, searches only that section.
+  llm_description: Read the part of the paper about this topic, e.g. 'LP-WUS agreements', a parameter or a TDoc number. Returns the best matching section and lists the others in find.sections. With section, searches only that section.
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Cursor
+    zh_Hans: Cursor
+  human_description:
+    en_US: 'Read on where an earlier answer for this TDoc stopped: its text.cursor, or a cursor from find.sections. Use it without section or find.'
+    zh_Hans: 'Read on where an earlier answer for this TDoc stopped: its text.cursor, or a cursor from find.sections. Use it without section or find.'
+  llm_description: 'Read on where an earlier answer for this TDoc stopped: its text.cursor, or a cursor from find.sections. Use it without section or find.'
 extra:
   python:
     source: tools/get_tdoc.py

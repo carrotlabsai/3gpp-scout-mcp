@@ -606,6 +606,42 @@
           "tdoc": {
             "description": "TDoc number, e.g. 'R1-2601234', or a folder document ID that decisions cite, e.g. 'S2-178~s2-178-draft-report' (chair notes or a draft report posted outside the TDoc register).",
             "type": "string"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read this section with its subsections: a name from text.outline, a number ('9.6.2') or words of its heading ('LP-WUS operation in CONNECTED modes')."
+          },
+          "find": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read the part of the paper about this topic, e.g. 'LP-WUS agreements', a parameter or a TDoc number. Returns the best matching section and lists the others in find.sections. With section, searches only that section."
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Read on where an earlier answer for this TDoc stopped: its text.cursor, or a cursor from find.sections. Use it without section or find."
           }
         },
         "required": [

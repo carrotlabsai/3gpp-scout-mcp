@@ -5,7 +5,7 @@ description: "Brief one topic at a 3GPP working group meeting: what was agreed, 
 
 Brief me on this topic at this meeting, using the 3GPP Scout tools.
 
-1. Find the meeting and check how much of it Scout holds. If I name none, use the latest one that has taken place. Get its recorded decisions, by topic and by agenda item. If Scout holds none, or only part of them, open papers on the topic from the group's next meeting, from at least two companies. They often list the last meeting's agreements. Mark these as second-hand.
+1. Find the meeting and check how much of it Scout holds. If I name none, use the latest one that has taken place. Get its recorded decisions, by topic and by agenda item. If Scout holds none, or only part of them, open papers on the topic from the group's next meeting, or a later one, from at least two companies. They often list earlier agreements. Mark these as second-hand, and trust a recorded decision over them. If there is no later meeting yet, say that agreements may be missing.
 2. Search the meeting documents for the topic, also with the group's other terms for it, such as the work item code. Include change requests and proposed spec text, not only discussion papers. In SA and CT groups most positions are in those.
 3. Open the papers and read them, at least one from every company. Take each company's position from its own paper. For a change request, the position is what the changed text would do.
 4. Use company_positions only to find papers you missed. It is incomplete, so a company that is not in it may still have a position.

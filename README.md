@@ -127,12 +127,13 @@ Setup prompt for agents: [api.3gppscout.com/agent-setup/prompt.md](https://api.3
 
 ## MCP tools
 
-The live server lists 21 tools to every Scout account: 18 read only, and 3 that change the topics you follow. The two Trends tools need a paid Scout plan or pay as you go. Names are the exact strings your client sees.
+The live server lists 24 tools to every Scout account. 3 change the topics you follow; the others only read, check or return a test run. The two Trends tools need a paid Scout plan or pay as you go. Names are the exact strings your client sees.
 
 | Group | Tools |
 |---|---|
 | Specifications | `lookup_reference` (cause codes, timers, IEs, messages and defined terms), `search_specs`, `read_clause`, `clause_history` (which releases changed a clause), `get_procedure` (a whole signaling procedure in one request), `explore_structure` (the fields of an RRC, NAS, Diameter or SBI message, IE or data type as a tree, with release compare and code export), `find_conformance_tests` |
 | Meetings and TDocs | `search_meeting_documents`, `get_meeting_decisions`, `find_meetings`, `get_tdoc`, `find_simulation_results` (reported gains by company for a RAN1 agenda item or topic) |
+| Checks and tests | `check_signaling_trace` (a first check of a 5G NAS or S6a trace), `run_core_test` (a recorded test run of an open-source core, with its trace), `explore_formula` (a spec formula with its variables) |
 | Companies and positions | `company_positions` |
 | Follow topics (signed-in user) | `find_topics_to_follow`, `list_followed_topics`, `get_followed_topic_updates`, `follow_topic`, `update_followed_topic`, `unfollow_topic` |
 | Trends (paid Scout plan or pay as you go) | `find_trends` (what rose, led or cooled at a meeting, and the companies behind it), `get_trend` (one subject's history with evidence TDocs) |
@@ -142,6 +143,10 @@ Search, read and Trends tools are read-only. `follow_topic`, `update_followed_to
 Full agent skill (parameters, filters, workflows): [api.3gppscout.com/skill.md](https://api.3gppscout.com/skill.md). ClawHub listing: [chriscarrotlabs/3gpp-scout](https://clawhub.ai/chriscarrotlabs/3gpp-scout).
 
 REST with an API key (same corpus): [api.3gppscout.com/docs](https://api.3gppscout.com/docs)
+
+## Free prompts
+
+Six prompts for common 3GPP jobs, such as checking a signaling trace or comparing two releases: [3gppscout.com/prompts](https://3gppscout.com/prompts/?src=github). The plugin includes them as skills.
 
 ## FAQ
 
@@ -179,7 +184,7 @@ Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 | `llms-install.md` | Setup steps for agents that install servers from a repo (Cline) |
 | `.agents/plugins/marketplace.json` | Codex and ChatGPT desktop plugin marketplace |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace |
-| `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skill)|
+| `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skills) |
 | `hermes/` | Portable plugin for the Hermes Agent catalog (MCP server wiring and skill) |
 | `dify/` | Dify tool plugin source (API key) |
 | `lobehub/lhm.plugin.json` | LobeHub Market listing manifest (`lhm plugin publish`) |

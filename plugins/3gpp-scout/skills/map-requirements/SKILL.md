@@ -6,10 +6,10 @@ description: Map a list of requirements to the 3GPP clauses that support them, w
 Map each requirement below to the 3GPP clauses behind it, using the 3GPP Scout tools.
 
 1. Keep my wording and numbering. Split a requirement that asks for two things into two rows, such as 4a and 4b.
-2. For each row, find the clause that sets the requirement and the clause that specifies how it is met. Read both.
+2. For each row, find the clause that sets the requirement and the clause that specifies how it is met. Read both. If one does not exist, write "none".
 3. Give one status:
    - Covered: a clause you read requires it
-   - Partly: the clause covers only some of it, has conditions, or leaves use to the operator. Say which
+   - Partly: the clause covers only some of it, has conditions, or makes optional something I require to be used. Say which
    - Not found in 3GPP: say what you searched for
    - Unclear: say what I need to clarify
 4. Note how strong the clause is: shall, should, may or can. Read the notes under it, because a note can make a "shall" optional to use. A maximum in the spec does not meet a minimum in the requirement.

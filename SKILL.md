@@ -15,9 +15,16 @@ Prefer MCP over copying this file into every session:
 https://api.3gppscout.com/mcp/
 ```
 
-Streamable HTTP, OAuth 2.1. No Scout API key in MCP config. After connect, read `scout://skill-guide` or [https://api.3gppscout.com/skill.md](https://api.3gppscout.com/skill.md) for tools, filters, and workflows.
+Streamable HTTP, OAuth 2.1. No Scout API key in MCP config.
 
 Verify with `read_clause` for `spec=38.331`, `clause=5.3.5.3`, `release=Rel-18`.
+
+## Use
+
+1. Find the clause with `search_specs`, or use `lookup_reference` for a cause code, timer, information element or defined term.
+2. Read it with `read_clause`, then cite spec, version and clause.
+3. Use `clause_history` when the release matters.
+4. For what is still being discussed or was agreed, use `search_meeting_documents` and `get_meeting_decisions`.
 
 ## Do not
 

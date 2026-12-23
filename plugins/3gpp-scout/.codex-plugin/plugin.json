@@ -1,6 +1,6 @@
 {
   "name": "3gpp-scout",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Search 3GPP specifications, TDocs and meeting decisions with citations.",
   "author": {
     "name": "Carrot Labs AI, Inc.",

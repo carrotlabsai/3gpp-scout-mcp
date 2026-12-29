@@ -70,8 +70,10 @@ def validate(root=ROOT):
 
 
 def validate_hermes(root=ROOT):
-    hermes = root.parents[1] / "hermes"
-    assert (hermes / "skills/3gpp-scout/SKILL.md").read_text() == (root / "skills/3gpp-scout/SKILL.md").read_text(), "hermes/ skill differs; copy it from the plugin"
+    # Directory scanners such as awesome-codex-plugins pick the shortest, then alphabetically first, plugin
+    # root named 3gpp-scout; this path must stay longer than and sort after plugins/3gpp-scout.
+    hermes = root.parent / "3gpp-scout-hermes"
+    assert (hermes / "skills/3gpp-scout/SKILL.md").read_text() == (root / "skills/3gpp-scout/SKILL.md").read_text(), "3gpp-scout-hermes skill differs; copy it from the plugin"
     servers = json.loads((hermes / "mcp.json").read_text())["mcpServers"]
     assert {name: value["url"] for name, value in servers.items()} == {"3gpp-scout": "https://api.3gppscout.com/mcp/"}
     manifest = json.loads((hermes / "plugin.json").read_text())

@@ -113,7 +113,7 @@ hermes mcp add 3gpp-scout --url https://api.3gppscout.com/mcp/ --auth oauth
 hermes mcp login 3gpp-scout
 ```
 
-Or install the portable plugin in [`hermes/`](hermes) (server wiring and the Scout skill). Chinese setup guide: [3gppscout.com/zh/hermes/](https://3gppscout.com/zh/hermes/).
+Or install the portable plugin in [`plugins/3gpp-scout-hermes/`](plugins/3gpp-scout-hermes) (server wiring and the Scout skill). Chinese setup guide: [3gppscout.com/zh/hermes/](https://3gppscout.com/zh/hermes/).
 
 ### Dify
 
@@ -183,7 +183,7 @@ Sign up: [dashboard.3gppscout.com](https://dashboard.3gppscout.com)
 | `.agents/plugins/marketplace.json` | Codex and ChatGPT desktop plugin marketplace |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace |
 | `plugins/3gpp-scout/` | The 3GPP Scout plugin (MCP server wiring and skills) |
-| `hermes/` | Portable plugin for the Hermes Agent catalog (MCP server wiring and skill) |
+| `plugins/3gpp-scout-hermes/` | Portable plugin for the Hermes Agent catalog (MCP server wiring and skill) |
 | `dify/` | Dify tool plugin source (API key) |
 | `lobehub/lhm.plugin.json` | LobeHub Market listing manifest (`lhm plugin publish`) |
 | `docs/logo-400.png` | 400x400 PNG icon for directory listings |

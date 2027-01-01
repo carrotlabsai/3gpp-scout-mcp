@@ -1,0 +1,23 @@
+reviews/2027-01-01-neutral-review-proofs-3gp-813.md
+  s_73e13b4e0579f8::t_6c30005e6cb7f0 1-16
+reviews/2027-01-01-review-proof-check-3gp-811.md
+  s_73e13b4e0579f8::t_d9610e002be40d 11-12
+reviews/README.md
+  s_73e13b4e0579f8::t_bf7ec189e18b05 24,26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ddad3e8af8a2fdc1ddaa29c85baa4d6999df2355",
+  "prompts": {},
+  "sessions": {
+    "s_73e13b4e0579f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6d6975bb-4c24-482e-bb6a-afcff8d1b4a8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Acker <christopheracker1@gmail.com>"
+    }
+  }
+}

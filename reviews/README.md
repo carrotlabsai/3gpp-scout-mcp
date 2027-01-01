@@ -21,9 +21,9 @@ verdict: pass
 
 **This repository is public.** Proofs here are neutral:
 
-- `reviewer` is always `independent review`. Never name a model, harness or effort.
+- `reviewer` is always `independent review`. Name nothing else.
 - Findings are outcomes: what was wrong and how it was fixed, a line each. Never name internal tools, models, agents, pipelines or internal repositories, customers or costs, or say how Scout works inside.
-- Name the branch neutrally, with no tool or harness prefix, because the proof's file name carries it.
-- The checker's docstring and messages show a sample `reviewer` line with a model name and mention a review agent; that wording is for private repositories and does not apply to proofs here.
+- Name the branch neutrally, with no tool prefix, because the proof's file name carries it.
+- The checker's own examples of a `reviewer` line do not apply here.
 
 The checker is a copy of the one named in the Carrot Labs review-before-PR rule; change the copies together. This README is never read as a proof.

@@ -1,0 +1,25 @@
+.github/workflows/review-proof.yml
+  s_21682bfa5a3a67::t_c87d805d0cfaea 1-49
+reviews/README.md
+  s_21682bfa5a3a67::t_ccd9a5992bbfe5 1-22
+scripts/review_proof.py
+  s_21682bfa5a3a67::t_d95d9a26a2fc49 1-276
+scripts/test_review_proof.py
+  s_21682bfa5a3a67::t_277da8e34085e9 1-379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fcbadbd20b1d7e745d25597eb39c21c347bcb6cd",
+  "prompts": {},
+  "sessions": {
+    "s_21682bfa5a3a67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "414b19d9-47f8-407b-9d0d-e3a55a108556",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Acker <christopheracker1@gmail.com>"
+    }
+  }
+}

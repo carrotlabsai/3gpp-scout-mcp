@@ -4,12 +4,15 @@ Run with python3 -m pytest -q scripts/test_review_proof.py (or python3 -m unitte
 Each test builds a throwaway git repository with a main branch and a PR branch.
 """
 
+import contextlib
 import importlib.util
+import io
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("review_proof", os.path.join(HERE, "review_proof.py"))
@@ -364,6 +367,13 @@ class ReviewProofTest(unittest.TestCase):
     # Command line
 
     def test_main_exit_codes(self):
+        # Run as if outside Actions, so the test's own failing case writes no ::error annotation or
+        # job summary into the CI run that executes these tests.
+        env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY")}
+        with mock.patch.dict(os.environ, env, clear=True), contextlib.redirect_stdout(io.StringIO()):
+            self._main_exit_codes()
+
+    def _main_exit_codes(self):
         self.code_change()
         head = self.repo.git("rev-parse", "HEAD")
         argv = ["--repo", self.repo.path, "--base", self.repo.base, "--head", head, "--branch", BRANCH]

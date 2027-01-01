@@ -19,4 +19,6 @@ verdict: pass
 - Start the reviewer with a fresh context. Give it the diff and the task, not your conclusions. Fix its real findings and review again before you write `verdict: pass`.
 - Check locally with `python3 scripts/review_proof.py` (base `origin/main`, head `HEAD`).
 
-The checker is a copy of `scripts/review_proof.py` in `carrotlabsai/3gpt`; change both together. This README is never read as a proof.
+**This repository is public.** Keep the findings in a proof short and neutral: what was wrong and how it was fixed, never customer names, internal tools, costs or how Scout works inside.
+
+The checker is a copy of Carrot Labs' shared one; change the copies together. This README is never read as a proof.

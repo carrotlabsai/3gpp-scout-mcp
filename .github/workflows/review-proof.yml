@@ -1,0 +1,49 @@
+# Every PR carries proof that a separate reviewer checked it before the PR
+# opened. This job only checks that the proof in reviews/ is present and valid.
+# The job "review-proof" is the required check on main.
+# Format and rule: reviews/README.md. Checker: scripts/review_proof.py; this job
+# also runs its tests, scripts/test_review_proof.py, as the repository has no
+# other test workflow.
+name: Review proof
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-proof-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review-proof:
+    name: review-proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the review proof
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BRANCH: ${{ github.head_ref }}
+        # Run the checker as it is on main, so a PR that edits the checker is
+        # judged by the old one. The PR's own copy runs only until main has one.
+        # This workflow file itself comes from the PR (pull_request event), so a
+        # change to it is code and needs a code review like any other.
+        run: |
+          checker="$RUNNER_TEMP/review_proof.py"
+          git show "$BASE_SHA:scripts/review_proof.py" > "$checker" 2>/dev/null || cp scripts/review_proof.py "$checker"
+          python3 "$checker" --base "$BASE_SHA" --head "$HEAD_SHA" --branch "$BRANCH"
+      # The PR's own copy of the checker is tested, so a change to it fails here
+      # before it reaches main.
+      - name: Test the checker
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest scripts/test_review_proof.py

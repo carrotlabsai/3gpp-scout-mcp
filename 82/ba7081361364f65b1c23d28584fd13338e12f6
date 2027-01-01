@@ -1,0 +1,19 @@
+reviews/2027-01-01-claude-review-proof-check-3gp-811.md
+  s_a27a0fecb1f4e0::t_dcdf93a7a006ef 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82ba7081361364f65b1c23d28584fd13338e12f6",
+  "prompts": {},
+  "sessions": {
+    "s_a27a0fecb1f4e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2f25938-3054-4fce-9d89-0447ea00767e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Chris Acker <christopheracker1@gmail.com>"
+    }
+  }
+}
